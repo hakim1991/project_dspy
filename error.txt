@@ -1,51 +1,32 @@
-INFO:     127.0.0.1:11762 - "GET /api/v1/agents/status HTTP/1.1" 500 Internal Server Error
-ERROR:    Exception in ASGI application
-Traceback (most recent call last):
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 409, in run_asgi
-    result = await app(  # type: ignore[func-returns-value]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
-    return await self.app(scope, receive, send)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\fastapi\applications.py", line 1054, in __call__
-    await super().__call__(scope, receive, send)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\applications.py", line 113, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
-    raise exc
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
-    await self.app(scope, receive, _send)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
-    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
-    await self.middleware_stack(scope, receive, send)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
-    await route.handle(scope, receive, send)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
-    await self.app(scope, receive, send)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\routing.py", line 78, in app
-    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
-    raise exc
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
-    await app(scope, receive, sender)
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\starlette\routing.py", line 75, in app
-    response = await f(request)
-               ^^^^^^^^^^^^^^^^
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\fastapi\routing.py", line 292, in app
-    solved_result = await solve_dependencies(
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Maste\ledroide\project_dspy\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 638, in solve_dependencies
-    solved = await call(**solved_result.values)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\Maste\ledroide\project_dspy\src\api\routes.py", line 31, in get_agent_manager
-    agent_manager = AgentManager()
-                    ^^^^^^^^^^^^^^
-  File "C:\Users\Maste\ledroide\project_dspy\src\agents\manager.py", line 20, in __init__
-    self.lm = dspy.OpenAI(model=model_name, max_tokens=1000, api_key=settings.openai_api_key)
-              ^^^^^^^^^^^
-AttributeError: module 'dspy' has no attribute 'OpenAI'
+Requirement already satisfied: tzdata>=2022.7 in c:\users\maste\ledroide\project_dspy\backend\.venv\lib\site-packages (from pandas->datasets>=2.14.6->gepa==0.0.4->gepa[dspy]==0.0.4->dspy>=3.0.2->dspy-ai->-r requirements.txt (line 7)) (2025.2)
+
+[notice] A new release of pip is available: 25.0.1 -> 25.2
+[notice] To update, run: python.exe -m pip install --upgrade pip
+[3/4] Installation des dependances Node.js...
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: dspy-agent-manager@1.0.0
+npm error Found: lucide-react@0.469.0
+npm error node_modules/lucide-react
+npm error   lucide-react@"^0.294.0" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error lucide-react@"^0.294.0" from the root project
+npm error
+npm error Conflicting peer dependency: react@18.3.1
+npm error node_modules/react
+npm error   peer react@"^16.5.1 || ^17.0.0 || ^18.0.0" from lucide-react@0.294.0
+npm error   node_modules/lucide-react
+npm error     lucide-react@"^0.294.0" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\Maste\AppData\Local\npm-cache\_logs\2025-08-29T13_33_07_725Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\Maste\AppData\Local\npm-cache\_logs\2025-08-29T13_33_07_725Z-debug-0.log
+Erreur: Installation des dependances Node.js echouee
+Appuyez sur une touche pour continuer...

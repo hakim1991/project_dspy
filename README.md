@@ -1,62 +1,82 @@
 # DSPy Agent Manager
 
-Système de gestion d'agents IA avec DSPy et orchestration Agno, interface web FastAPI et stockage MongoDB.
+Système complet de gestion d'agents IA avec deux types d'agents (opérationnels et conversationnels), base de connaissances intégrée, backend FastAPI et interface moderne Next.js.
 
 ## 🏗️ Architecture
 
 ```
 project_dspy/
-├── src/
-│   ├── agents/           # Gestionnaire d'agents DSPy
-│   ├── api/             # Routes FastAPI
-│   ├── config/          # Configuration
-│   ├── database/        # Connexion MongoDB
-│   └── models/          # Modèles Pydantic
-├── templates/           # Templates HTML
-├── static/             # CSS/JS statiques
-├── main.py            # Application FastAPI
-├── docker-compose.yml # Configuration Docker
-└── app.py            # Exemple original
+├── backend/                    # Backend FastAPI
+│   ├── src/
+│   │   ├── agents/            # Système d'agents DSPy
+│   │   │   ├── agent_types.py # Types d'agents (opérationnel/conversationnel)
+│   │   │   ├── base.py        # Classes de base
+│   │   │   ├── manager.py     # Gestionnaire d'agents
+│   │   │   └── orchestrator.py # Orchestrateur Agno
+│   │   ├── api/              # Routes API REST
+│   │   ├── config/           # Configuration
+│   │   ├── database/         # Connexion MongoDB
+│   │   ├── knowledge/        # Base de connaissances
+│   │   └── models/           # Modèles Pydantic
+│   ├── main.py              # Application FastAPI
+│   └── docker-compose.yml   # Configuration Docker
+├── frontend/                 # Frontend Next.js
+│   └── frontend-app/
+│       ├── src/
+│       │   ├── app/         # Pages Next.js
+│       │   ├── components/  # Composants React
+│       │   └── lib/         # Utilitaires et API client
+│       └── package.json
+└── README.md
 ```
 
-## 🚀 Installation
+## 🚀 Installation et Démarrage
 
-### Méthode 1: Avec Docker Compose (Recommandée)
+### 1. Backend (FastAPI)
 
-1. **Cloner le projet**
 ```bash
-git clone <url>
-cd project_dspy
-```
+# Naviguer vers le backend
+cd backend
 
-2. **Démarrer MongoDB avec Docker**
-```bash
+# Démarrer MongoDB avec Docker
 docker-compose up -d
-```
 
-3. **Créer l'environnement virtuel**
-```bash
+# Créer l'environnement virtuel Python
 python -m venv .venv
 .\.venv\Scripts\activate  # Windows
 # ou
 source .venv/bin/activate  # Linux/Mac
-```
 
-4. **Installer les dépendances**
-```bash
+# Installer les dépendances Python
 pip install -r requirements.txt
-```
 
-5. **Configuration**
-```bash
+# Configuration
 cp .env.example .env
-# Éditer .env avec vos clés API
-```
+# Éditer .env avec vos clés API (OPENAI_API_KEY obligatoire)
 
-6. **Lancer l'application**
-```bash
+# Lancer le backend
 python main.py
 ```
+
+### 2. Frontend (Next.js)
+
+```bash
+# Naviguer vers le frontend
+cd frontend
+
+# Installer les dépendances Node.js
+npm install
+
+# Lancer le frontend en mode développement
+npm run dev
+```
+
+### 3. Accès aux services
+
+- **Interface web** : http://localhost:3000
+- **API backend** : http://localhost:8000
+- **Documentation API** : http://localhost:8000/docs
+- **MongoDB Interface** : http://localhost:8081 (admin/admin)
 
 ### Méthode 2: Installation manuelle
 
@@ -153,39 +173,78 @@ python main.py
 
 ### API Endpoints
 
-- `POST /api/v1/chat` - Chat avec l'agent
+#### Agents
+- `POST /api/v1/agents/operational` - Créer un agent opérationnel
+- `POST /api/v1/agents/conversational` - Créer un agent conversationnel
+- `GET /api/v1/agents/list` - Liste tous les agents
+- `POST /api/v1/agents/task` - Exécuter une tâche avec un agent
+- `GET /api/v1/agents/{id}` - Informations d'un agent
+- `DELETE /api/v1/agents/{id}` - Supprimer un agent
+- `GET /api/v1/agents/roles/operational` - Rôles opérationnels disponibles
+- `GET /api/v1/agents/roles/conversational` - Rôles conversationnels disponibles
+
+#### Base de Connaissances
+- `POST /api/v1/knowledge/items` - Créer un élément de connaissance
+- `GET /api/v1/knowledge/items/{id}` - Récupérer un élément
+- `POST /api/v1/knowledge/search` - Rechercher dans la base
+- `GET /api/v1/knowledge/categories` - Liste des catégories
+- `GET /api/v1/knowledge/tags` - Liste des tags
+- `GET /api/v1/knowledge/statistics` - Statistiques de la base
+- `POST /api/v1/knowledge/api/configure` - Configurer une source API
+- `POST /api/v1/knowledge/import/test-data` - Importer données de test
+
+#### Legacy (compatibilité)
+- `POST /api/v1/chat` - Chat avec l'agent legacy
 - `POST /api/v1/workflow/research` - Workflow de recherche
 - `POST /api/v1/workflow/custom` - Workflow personnalisé
-- `GET /api/v1/agents/status` - Statut des agents
-- `GET /api/v1/metrics` - Métriques de performance
-- `GET /api/v1/conversations` - Historique
+- `GET /api/v1/conversations` - Historique des conversations
 
 ## 🤖 Types d'Agents
 
-- **RESEARCHER** - Recherche d'informations
-- **ANALYST** - Analyse de données  
-- **WRITER** - Rédaction de contenu
-- **VALIDATOR** - Validation et contrôle qualité
+### Agents Opérationnels
+Conçus pour exécuter des tâches spécifiques et automatisées :
+- **RESEARCHER** - Recherche d'informations et analyse documentaire
+- **ANALYST** - Analyse de données, statistiques et métriques
+- **WRITER** - Rédaction et génération de contenu
+- **VALIDATOR** - Validation, vérification et contrôle qualité
+- **DATA_PROCESSOR** - Traitement et transformation de données
+- **FILE_MANAGER** - Gestion de fichiers et documents
+- **API_CALLER** - Intégration avec APIs externes
+
+### Agents Conversationnels
+Conçus pour des interactions naturelles et personnalisées :
+- **ASSISTANT** - Assistant personnel général
+- **ADVISOR** - Conseil personnalisé et guidance
+- **MENTOR** - Accompagnement pédagogique
+- **SUPPORT** - Support client et assistance
+- **EXPERT** - Expertise technique spécialisée
 
 ## 📊 Fonctionnalités Avancées
 
-### Orchestration Agno
-- Workflows complexes multi-étapes
-- Gestion des dépendances entre tâches
-- Métriques de performance détaillées
-- Exécution asynchrone
+### Architecture Multi-Agents
+- **Agents Opérationnels** : Spécialisés dans l'exécution de tâches automatisées
+- **Agents Conversationnels** : Optimisés pour les interactions naturelles
+- **Configuration flexible** : Personnalités, températures, contextes personnalisés
+- **Base de connaissances intégrée** : Chaque agent peut accéder à des connaissances spécialisées
 
-### Base de Données MongoDB
-- Persistance complète des conversations
-- Indexation optimisée pour les performances
-- Modèles Pydantic pour la validation
-- Repository pattern pour les opérations
+### Base de Connaissances Intelligente
+- **Sources multiples** : Manuel, API, fichiers, web
+- **Recherche avancée** : Full-text, par catégories, par tags
+- **APIs externes** : Intégration avec sources de données externes
+- **Statistiques** : Suivi des performances et utilisation
 
-### Interface Moderne
-- Design responsive avec Bootstrap
-- Chat en temps réel
-- Visualisation des métriques
-- Gestion des workflows visuels
+### Interface Moderne Next.js
+- **Design responsive** : Interface adaptative moderne
+- **Gestion d'agents** : Création, configuration et suppression d'agents
+- **Chat en temps réel** : Interface de conversation intuitive
+- **Exécution de tâches** : Interface spécialisée pour les agents opérationnels
+- **Base de connaissances** : Gestion complète des connaissances
+
+### Backend FastAPI Performant
+- **API REST complète** : Documentation automatique avec Swagger
+- **Validation Pydantic** : Modèles de données typés et validés
+- **Persistance MongoDB** : Stockage performant et scalable
+- **Architecture modulaire** : Code organisé et maintenable
 
 ## 🔧 Développement
 
