@@ -7,6 +7,7 @@ Crée les comptes administrateur et utilisateur de test
 import asyncio
 import os
 import sys
+import subprocess
 from datetime import datetime
 
 # Ajouter le répertoire parent au PATH Python
@@ -124,16 +125,27 @@ def update_mongodb_url():
             content = f.read()
         
         # Remplacer l'URL MongoDB si elle n'a pas d'authentification
-        if "mongodb://localhost:27017" in content and "admin:password" not in content:
-            content = content.replace(
-                "MONGODB_URL=mongodb://localhost:27017/bigapps_agentic",
-                "MONGODB_URL=mongodb://admin:password@localhost:27017/bigapps_agentic"
-            )
-            
+        old_patterns = [
+            "MONGODB_URL=mongodb://localhost:27017/bigapps_agentic",
+            "MONGODB_URL=mongodb://localhost:27017"
+        ]
+        
+        updated = False
+        for pattern in old_patterns:
+            if pattern in content and "admin:password" not in content:
+                content = content.replace(
+                    pattern,
+                    "MONGODB_URL=mongodb://admin:password@localhost:27017/bigapps_agentic"
+                )
+                updated = True
+                break
+        
+        if updated:
             with open(env_file, 'w') as f:
                 f.write(content)
-            
             print("✅ URL MongoDB mise à jour avec authentification")
+        else:
+            print("✅ URL MongoDB déjà configurée avec authentification")
     
     return True
 
@@ -148,8 +160,22 @@ async def main():
     update_mongodb_url()
     
     # Attendre un peu pour que les services soient prêts
-    print("\n⏳ Attente que les services soient prêts (5s)...")
-    await asyncio.sleep(5)
+    print("\n⏳ Attente que les services soient prêts (10s)...")
+    await asyncio.sleep(10)
+    
+    # Initialiser PostgreSQL en premier
+    print("\n📊 Initialisation de PostgreSQL...")
+    try:
+        result = subprocess.run([sys.executable, "init_database.py"], 
+                              capture_output=True, text=True, cwd=os.path.dirname(__file__))
+        
+        if result.returncode == 0:
+            print("✅ PostgreSQL initialisé avec succès")
+        else:
+            print(f"⚠️  Avertissement PostgreSQL: {result.stderr}")
+            
+    except Exception as e:
+        print(f"⚠️  Erreur lors de l'initialisation PostgreSQL: {e}")
     
     # Créer les comptes de démonstration
     success = await create_demo_accounts()

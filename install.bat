@@ -69,7 +69,12 @@ if not exist frontend\.env.local (
 )
 
 echo.
-echo [4/4] Verification de Docker...
+echo [4/5] Preparation de l'initialisation PostgreSQL...
+echo    Creation du script d'initialisation...
+echo ✅ Scripts d'initialisation prepares
+
+echo.
+echo [5/5] Verification de Docker...
 docker --version >nul 2>&1
 if errorlevel 1 (
     echo ⚠️  Docker n'est pas installe

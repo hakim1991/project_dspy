@@ -176,6 +176,25 @@ npm run dev
 - **Administrateur** : admin@bigapps.com / admin123
 - **Utilisateur** : user@bigapps.com / user123
 
+### 🛠️ Scripts de test et diagnostic
+```bash
+# Tester toutes les bases de données
+python test_all_databases.py
+
+# Tester spécifiquement PostgreSQL
+python test_postgres.py
+
+# Initialiser manuellement PostgreSQL
+python backend/init_database.py
+
+# Test complet du système
+python test_startup.py
+
+# Réinitialiser complètement Docker (supprime toutes les données!)
+./reset_docker.sh        # Linux/Mac
+reset_docker.bat         # Windows
+```
+
 ## 🔧 Configuration
 
 ### Variables d'environnement Backend (.env)

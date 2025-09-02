@@ -66,9 +66,18 @@ timeout /t 30 /nobreak >nul
 
 echo ✅ Bases de donnees demarrees
 
+:: Test PostgreSQL
+echo.
+echo [5/7] Test de PostgreSQL...
+python test_postgres.py
+if errorlevel 1 (
+    echo ⚠️  PostgreSQL necessite une initialisation
+    echo    L'initialisation se fera automatiquement au demarrage
+)
+
 :: Configuration et démarrage du backend
 echo.
-echo [5/6] Configuration et demarrage du backend...
+echo [6/7] Configuration et demarrage du backend...
 cd backend
 
 :: Créer l'environnement virtuel s'il n'existe pas
@@ -99,7 +108,7 @@ cd ..
 
 :: Configuration et démarrage du frontend
 echo.
-echo [6/6] Configuration et demarrage du frontend...
+echo [7/7] Configuration et demarrage du frontend...
 cd frontend
 
 :: Créer le fichier d'environnement s'il n'existe pas

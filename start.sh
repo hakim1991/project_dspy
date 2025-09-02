@@ -83,9 +83,17 @@ print_info "    Attente du démarrage des services (30s)..."
 sleep 30
 print_success "Bases de données démarrées"
 
+# Test PostgreSQL
+echo
+print_info "[5/7] Test de PostgreSQL..."
+if ! python3 test_postgres.py; then
+    print_warning "PostgreSQL nécessite une initialisation"
+    echo "    L'initialisation se fera automatiquement au démarrage"
+fi
+
 # Configuration et démarrage du backend
 echo
-print_info "[5/6] Configuration et démarrage du backend..."
+print_info "[6/7] Configuration et démarrage du backend..."
 cd backend
 
 # Créer l'environnement virtuel s'il n'existe pas
@@ -118,7 +126,7 @@ cd ..
 
 # Configuration et démarrage du frontend
 echo
-print_info "[6/6] Configuration et démarrage du frontend..."
+print_info "[7/7] Configuration et démarrage du frontend..."
 cd frontend
 
 # Créer le fichier d'environnement s'il n'existe pas
