@@ -28,20 +28,35 @@ async def init_databases():
     
     try:
         # Initialize CouchDB
-        couch_server = couchdb.Server(settings.couchdb_url)
-        if settings.couchdb_db_name not in couch_server:
-            couch_db = couch_server.create(settings.couchdb_db_name)
-        else:
-            couch_db = couch_server[settings.couchdb_db_name]
+        try:
+            couch_server = couchdb.Server(settings.couchdb_url)
+            if settings.couchdb_db_name not in couch_server:
+                couch_db = couch_server.create(settings.couchdb_db_name)
+            else:
+                couch_db = couch_server[settings.couchdb_db_name]
+            print("CouchDB initialized successfully")
+        except Exception as e:
+            print(f"CouchDB initialization warning: {e}")
+            couch_db = None
         
         # Initialize Qdrant
-        qdrant_client = QdrantClient(url=settings.qdrant_url)
+        try:
+            qdrant_client = QdrantClient(url=settings.qdrant_url)
+            print("Qdrant initialized successfully")
+        except Exception as e:
+            print(f"Qdrant initialization warning: {e}")
+            qdrant_client = None
         
         # Initialize MongoDB
-        mongo_client = MongoClient(settings.mongodb_url)
-        mongo_db = mongo_client.get_database()
+        try:
+            mongo_client = MongoClient(settings.mongodb_url)
+            mongo_db = mongo_client.get_database()
+            print("MongoDB initialized successfully")
+        except Exception as e:
+            print(f"MongoDB initialization warning: {e}")
+            mongo_db = None
         
-        print("All databases initialized successfully")
+        print("Database initialization completed (some services may be unavailable)")
         
     except Exception as e:
         print(f"Database initialization error: {e}")
@@ -58,14 +73,20 @@ def get_db():
 
 def get_couch_db():
     """CouchDB database instance"""
+    if couch_db is None:
+        raise Exception("CouchDB not initialized. Please check your configuration.")
     return couch_db
 
 
 def get_qdrant_client():
     """Qdrant client instance"""
+    if qdrant_client is None:
+        raise Exception("Qdrant not initialized. Please check your configuration.")
     return qdrant_client
 
 
 def get_mongo_db():
     """MongoDB database instance"""
+    if mongo_db is None:
+        raise Exception("MongoDB not initialized. Please check your configuration.")
     return mongo_db

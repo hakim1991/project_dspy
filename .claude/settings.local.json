@@ -2,7 +2,12 @@
   "permissions": {
     "allow": [
       "Bash(mkdir:*)",
-      "Bash(npx create-next-app:*)"
+      "Bash(npx create-next-app:*)",
+      "Bash(cat:*)",
+      "Bash(dir)",
+      "Bash(powershell:*)",
+      "Bash(chmod:*)",
+      "Read(C:\\c\\Users\\Maste\\ledroide\\project_dspy_v2/**)"
     ],
     "deny": [],
     "ask": []

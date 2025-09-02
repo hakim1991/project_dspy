@@ -79,63 +79,102 @@ project_dspy_v2/
 
 ## 🚀 Installation et Démarrage
 
-### Prérequis
+### 🎯 Démarrage Rapide (Recommandé)
+
+#### Option 1: Installation Automatique + Démarrage
+```bash
+# Windows
+install.bat
+start.bat
+
+# Linux/Mac
+chmod +x install.sh start.sh
+./install.sh
+./start.sh
+```
+
+#### Option 2: Démarrage Direct (si déjà installé)
+```bash
+# Windows
+start.bat
+
+# Linux/Mac
+./start.sh
+```
+
+### ⚙️ Installation Manuelle
+
+#### Prérequis
 - Python 3.9+
 - Node.js 18+
 - Docker et Docker Compose
 
-### 1. Cloner le projet
+#### 1. Cloner le projet
 \`\`\`bash
 git clone <repository-url>
 cd project_dspy_v2
 \`\`\`
 
-### 2. Démarrer les bases de données
+#### 2. Installation automatique
+\`\`\`bash
+# Windows
+install.bat
+
+# Linux/Mac
+./install.sh
+\`\`\`
+
+#### 3. Démarrage
+\`\`\`bash
+# Windows
+start.bat
+
+# Linux/Mac
+./start.sh
+\`\`\`
+
+### 🔧 Installation Manuelle Détaillée
+
+#### 1. Bases de données
 \`\`\`bash
 docker-compose up -d
 \`\`\`
 
-### 3. Configuration Backend
+#### 2. Backend
 \`\`\`bash
 cd backend
-cp .env.example .env
-
-# Créer l'environnement virtuel Python
 python -m venv .venv
-.\.venv\Scripts\activate  # Windows
-# ou
-source .venv/bin/activate  # Linux/Mac
+# Windows
+.\.venv\Scripts\activate
+# Linux/Mac
+source .venv/bin/activate
 
-# Modifier les variables d'environnement dans .env
 pip install -r requirements.txt
+cp .env.example .env
+python run.py
 \`\`\`
 
-### 4. Configuration Frontend
+#### 3. Frontend
 \`\`\`bash
 cd frontend
-cp .env.example .env.local
-# Modifier NEXT_PUBLIC_API_URL si nécessaire
 npm install
-\`\`\`
-
-### 5. Démarrage des services
-
-#### Backend (Terminal 1)
-\`\`\`bash
-cd backend
-uvicorn app.main:app --reload --port 8000
-\`\`\`
-
-#### Frontend (Terminal 2)
-\`\`\`bash
-cd frontend
+cp .env.example .env.local
 npm run dev
 \`\`\`
 
-### 6. Accès à l'application
+### 🌐 Accès à l'application
 - **Frontend** : http://localhost:3000
 - **API Backend** : http://localhost:8000
 - **Documentation API** : http://localhost:8000/docs
+
+### 🗄️ Interfaces des bases de données
+- **CouchDB** : http://localhost:5984/_utils (admin/password)
+- **Qdrant** : http://localhost:6333
+- **Mongo Express** : http://localhost:8081 (admin/admin123)
+
+### 👤 Comptes de test créés automatiquement
+- **Administrateur** : admin@bigapps.com / admin123
+- **Utilisateur** : user@bigapps.com / user123
 
 ## 🔧 Configuration
 

@@ -1,6 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
+import asyncio
+import subprocess
+import sys
+import os
 from app.core.config import settings
 from app.core.database import init_databases
 from app.modules.agent_operationnel.routes import router as agent_op_router
@@ -15,12 +19,43 @@ from app.modules.flux_travail.routes import router as workflow_router
 
 
 
+async def initialize_demo_data():
+    """Initialiser les données de démonstration"""
+    try:
+        # Attendre que les bases de données soient prêtes
+        await asyncio.sleep(5)
+        
+        # Obtenir le répertoire du script d'initialisation
+        backend_dir = os.path.dirname(os.path.dirname(__file__))
+        init_script = os.path.join(backend_dir, "init_demo_data.py")
+        
+        if os.path.exists(init_script):
+            # Exécuter le script d'initialisation
+            result = subprocess.run([sys.executable, init_script], 
+                                  capture_output=True, text=True)
+            
+            if result.returncode == 0:
+                print("✅ Comptes de démonstration initialisés")
+            else:
+                print(f"⚠️  Avertissement: {result.stderr}")
+        
+    except Exception as e:
+        print(f"⚠️  Erreur lors de l'initialisation: {e}")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
+    print("🚀 Initialisation des bases de données...")
     await init_databases()
+    
+    # Initialiser les comptes de démonstration en arrière-plan
+    asyncio.create_task(initialize_demo_data())
+    
     yield
+    
     # Shutdown
+    print("🛑 Arrêt du serveur...")
     pass
 
 
