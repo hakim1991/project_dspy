@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  # PostgreSQL for user profiles
+  postgres:
+    image: postgres:15
+    container_name: bigapps_postgres
+    environment:
+      POSTGRES_DB: bigapps_agentic
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # CouchDB for agents and discussions
+  couchdb:
+    image: couchdb:3.3
+    container_name: bigapps_couchdb
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: password
+    ports:
+      - "5984:5984"
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+
+  # Qdrant for knowledge embeddings
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: bigapps_qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # MongoDB for configuration
+  mongodb:
+    image: mongo:7
+    container_name: bigapps_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  # Redis for caching (optional)
+  redis:
+    image: redis:7-alpine
+    container_name: bigapps_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  couchdb_data:
+  qdrant_data:
+  mongodb_data:
+  redis_data:

@@ -1,12 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(python:*)",
-      "Bash(npx create-next-app:*)",
-      "Bash(chmod:*)",
-      "Bash(npm install)",
-      "Bash(npm run build:*)",
-      "Bash(npm run dev:*)"
+      "Bash(mkdir:*)",
+      "Bash(npx create-next-app:*)"
     ],
     "deny": [],
     "ask": []

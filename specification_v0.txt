@@ -1,0 +1,629 @@
+Gestionnaire de base de données
+
+    Qdrant
+        Stocker : 
+            Points de terminaison
+            Connaissance
+            Code d'exécution d'un agent opérationnel
+    Postgresql
+        Stocker : 
+            Utilisateurs
+            Profils
+            Rôles
+                Administrateur
+                Utilisateur
+    CouchDB / PouchDB
+        Stocker : 
+            Agent Opérationnel
+            Discussion avec un agent opérationnel
+            Résultat d'exécution d'un agent opérationnel
+            Agent Conversationnel
+            Discussion avec un agent conversationnel
+            Espace de travail
+            Flux de travail
+            Planification
+    MongoDB
+        Stocker : 
+            Configuration
+
+Frontend
+Technologie :
+
+ NEXT JS 14.0
+
+Organisation en module
+
+Nom de l'application : BigApps Agentic Plateforme
+
+Ajout d'un barre de navigation (sidebar) à gauche avec :
+
+    Agent opérationnel
+    Agent Conversationnel 
+    Connaissance
+    Point de terminaison
+    Espace de travail 
+    Flux de travail 
+    Planification
+
+    Configuration (Visible seulement au rôles Administrateur)
+    Profils (Profil de l'utilisateur) afficher l’e-mail connecter
+    Un bouton de déconnexion de l'utilisateur
+
+Les enregistrements créer dans les bases de données doivent avoir les informations suivantes :
+
+    Créateur : 
+        Description : Identifiant de l'utilisateur qui à créer l'enregistrement
+        Type : caractère  
+    Dernière modification par
+        Description : Identifiant de l'utilisateur qui à modifier en dernier l'enregistrement
+        Type : caractère  
+    Membre 
+        Description : Identifiants des utilisateurs qui à peuvent voir l'enregistrement
+        Type : liste de caractère  
+    Date de création  :
+        Description : Date de création de l'enregistrement
+        Type : Date et heures
+    Date de dernière modification  :
+        Description : Date de la dernière modification de l'enregistrement
+        Type : Date et heures
+
+Page de connexion/création de compte
+
+Ajouter un page de connexion qui permet à l'utilisateur :
+
+    De ce connecter avec une adresse mail et un mot de passe
+    De créer un compte avec adresse mail, mot de passe
+    De changer le mot de passe si oublié
+
+Agent opérationnel 
+
+Nom : Agent opérationnel
+
+Description : Agent IA qui peut exécuter des action en fonction d'opération défini par la discussion entre l'utilisateur et l'agent
+
+Propriété :
+
+    Nom  :
+        Description : Nom de l'agent opérationnel
+        Aide : Nom de l'agent opérationnel
+        Type : caractère 
+    Description :
+        Description : Description de l'agent opérationnel
+        Aide : Description de l'agent opérationnel
+        Type : caractère 
+        Valeur possible : 
+            anthropic/claude-sonnet-4-20250514
+    État :
+        Description : 
+        Aide : 
+        Type : caractère (sélection)
+        Valeur possible : 
+            Non publié (par défaut)
+            Publié
+    Date d’exécution : Date de la dernière exécution
+        Description : 
+        Aide : 
+        Type : Date et heure
+    Statu :
+        Description : Statu de l’exécution de l'agent opérationnel
+        Aide : 
+        Type : caractère (sélection)
+        Valeur possible : 
+            En attente (par défaut)
+            En cours
+            Terminé
+
+
+Une page liste :
+
+    	​Afficher une liste des Agents opérationnel avec :
+        Désignation - Date de création - Date d’exécution - Statut - État
+    Ajouter une barre de recherche
+    Ajouter un bouton pou créer un Agent conversationnel qui afficher une fenêtre de création avec :
+        Nom - Description
+        Une fois valider, créer l'agent et redirige l'utilisateur sur la page de formulaire de l'agent  
+
+
+Une page formulaire :
+
+    Diviser la page en deux composant qui prennent toute la page :
+        Composant de gauche : Chat de discussion
+            ​Ajout un chat de discussion avec l'agent IA
+                Ajouter la possibilité ajouter des pièces jointes
+                Ajouter la possibilité d'afficher des exemples de phrase qui affiche des résultat automatiquement
+
+        Composant de droite : Onglets de résultats et paramétrage
+            ​Ajouter 4 onglets : Résultat - Paramètres - Sources - log
+                Dans l'onglet : Résultat
+                    Afficher le résultat de discussion
+                        Un graphique courbe
+                        un graphique barre
+                        un graphique camembert
+                        un tableau
+                        un texte en markdown
+                        Proposer un fichier en téléchargement
+                        Affichage d'un URL
+                        Exécution d'une action
+                        Affichage d'un plan d’exécution en étapes (des steps) avec
+                            Le tire (modifiable)
+                            Une description (modifiable)
+                            Une séquence (modifiable)  qui permet d'ordonner les étapes
+                            Un bouton qui permettre une exécution manuellement
+                            Les sources liées à l'étape
+                    Chaque résultat s'affiche dans un composant réduit avec une icône qui représente le type de résultat si on clique dessus ça augmente la taille du composant, une fois que le composant agrandi afficher le résultat dans le composant en fonction de son type et ajout un bouton pour réduire le composant en mode icône
+                Dans l'onglet : Paramètre
+                    Un liste de paramètre qui seront demander par l'agent
+                Dans l'onglet : Sources
+                    On peut lier des points de terminaison, les connaissances ou d'autre agent opérationnel à l'agent actuel
+                Dans l'onglet : Journal (log)
+                    Un terminal avec l'affichage des traitement exécuter par l'agent IA
+
+Agent Conversationnel
+
+Nom : Agent Conversationnel
+
+Description : Agent IA qui permet la discussion entre l'utilisateur et l'agent
+
+Propriété :
+
+    Nom  :
+        Description : Nom de l'agent opérationnel
+        Aide : Nom de l'agent opérationnel
+        Type : caractère 
+    Description :
+        Description : Description de l'agent opérationnel
+        Aide : Description de l'agent opérationnel
+        Type : caractère 
+        Valeur possible : 
+            anthropic/claude-sonnet-4-20250514
+    État :
+        Description : 
+        Aide : 
+        Type : caractère (sélection)
+        Valeur possible : 
+            Non publié (par défaut)
+            Publié
+
+
+Une page liste :
+
+    Afficher une liste des Agents conversationnel avec :
+        Désignation - Date de création - État
+    Ajouter une barre de recherche
+    Ajouter un bouton pou créer un agent conversationnel qui afficher une fenêtre de création avec :
+        Nom - Description
+        Une fois valider, créer l'agent et redirige l'utilisateur sur la page de formulaire de l'agent  
+
+	​
+
+Une page formulaire :
+
+	​Ajout un chat de discussion avec l'agent IA
+
+	​	​Ajouter la possibilité ajouter des pièces jointes
+
+
+Connaissance
+
+Description : renseigner des connaissances (texte, fichier ou lien vers une base de données) pour les mettre à disposition des agents.
+
+Propriétés :
+
+    Nom (caractère) : Désignation de la connaissance
+    Type (sélection) :
+        Texte
+        Fichier
+        Lien base de données
+    Contenu / Fichier / Lien : dépend du type choisi
+    Description : détail sur la connaissance
+
+Page Liste :
+
+    Afficher une liste des connaissances avec :
+        Nom – Type – Date de création – Dernière modification
+    Barre de recherche
+    Bouton « Ajouter une connaissance » → ouvre un formulaire
+
+Page Formulaire :
+
+    Nom
+    Type (sélection)
+    Contenu (champ texte / fichier / champ URL selon le type)
+    Description
+
+
+Point de terminaison
+Nom : Point de terminaison
+
+Description : renseigner des API pour les mettre à disposition des agents.
+Propriétés :
+
+    Nom : Nom du point de terminaison
+    URL : Adresse du service externe
+    Méthode (sélection) : GET / POST / PUT / DELETE
+    Capacités (texte ou liste) : description des capacités offertes
+    Clé d’authentification (facultatif)
+
+Page Liste :
+
+    Afficher : Nom – URL – Méthode – Date de création
+    Barre de recherche
+    Bouton « Ajouter un point de terminaison »
+
+Page Formulaire :
+
+    Nom
+    URL
+    Méthode (sélection)
+    Capacités
+    Clé d’authentification (optionnel)
+    Bouton « Tester » → effectue un appel API et retourne le résultat
+    Sauvegarder / Annuler
+
+
+Espace de travail
+
+Nom : Espace de travail
+
+Description : pour permettre la discussion entre plusieurs  utilisateurs et agents conversationnel
+
+Propriété :
+
+Une page liste :
+
+    Afficher une liste des espaces de travail avec :
+        Désignation - Date de création - Statu
+    Ajouter une barre de recherche
+    Ajouter un bouton pou créer un espace de travail qui afficher une fenêtre de création avec :
+        Désignation - Description
+        Une fois valider, créer l'enregistrement et redirige l'utilisateur sur la page de formulaire de l'enregistrement
+
+Une page formulaire :
+
+    Désignation qui représente le nom du espace de travail
+    Un champ qui nous permet d'ajouter des abonnées à l'espace de travail (d'autre utilisateur ou d'autre agent IA).
+    Un champ collaboratif entre tout les abonnées
+
+
+Flux de travail
+
+Nom : Flux de travail
+
+Description : pour organiser des flux de travail entre les agents humain et des agents opérationnels
+
+Propriété :
+
+Une page liste :
+
+    Afficher une liste des flux de travail avec :
+        Désignation - Date de création - Statu
+    Ajouter une barre de recherche
+    Ajouter un bouton pou créer un flux de travail qui afficher une fenêtre de création avec :
+        Désignation - Description
+        Une fois valider, créer l'enregistrement et redirige l'utilisateur sur la page de formulaire de l'enregistrement
+
+Une page formulaire :
+
+    Désignation qui représente le nom du flux de travail
+    un champ qui nous permet d'ajouter et de déplacer des travailleur sur flux de travail (d'autre utilisateur ou d'autre agent IA) de façon a représenter un flux de travail
+
+
+Planification
+Nom : Planification
+
+Description : planifier l’exécution automatique des agents opérationnels.
+Propriétés :
+
+    Nom de la planification
+    Agent opérationnel associé
+    Date / Heure de début
+    Fréquence (sélection) :
+        Une seule fois
+        Quotidien
+        Hebdomadaire
+        Mensuel
+        CRON (avancé)
+    Statut (sélection) :
+        Actif
+        Inactif
+    Dernière exécution
+    Prochaine exécution
+
+Page Liste :
+
+    Afficher : Nom – Agent – Fréquence – Prochaine exécution – Statut
+    Barre de recherche
+    Bouton « Ajouter une planification »
+
+Page Formulaire :
+
+    Nom
+    Agent opérationnel
+    Date / Heure de début
+    Fréquence
+    Statut
+    Sauvegarder / Annuler
+
+
+Configuration
+
+Nom : Configuration
+
+Description : 
+
+Propriété :
+
+    Modèle IA :
+        Description : Modèle IA utiliser pour les agents
+        Aide : Modèle IA utilisé pour tous les agents
+        Type : caractère (sélection)
+        Valeur possible : 
+            anthropic/claude-sonnet-4-20250514
+    Clé API :
+        Description : Clé api pour modèle IA
+        Aide : Clé API pour votre modèle IA sélectionné
+         Type : caractère
+    Prompt Système
+        Description :  Prompt système par défaut utilisé pour tout les agents
+        Aide : Ce prompt sera utilisé par défaut pour tous les agents
+        Type : caractère 
+    Température
+        Description :  
+        Aide : Contrôle la créativité (0 = déterministe, 2 = très créatif)
+        Type : caractère 
+    Tokens Maximum
+        Description :  
+        Aide : Limite de longueur des réponses (1-4000)
+        Type : caractère 
+
+Une page formulaire :
+
+
+
+Paramètres
+
+Nom : Paramètres
+
+Description : Personnalisez l'apparence et les paramètres régionaux
+
+Propriété : 
+
+    Thème  :
+        Description : Changement entre le mode clair ou sombre du thème
+        Aide : Choisissez entre le thème clair ou sombre
+        Type : caractère (sélection)
+        Valeur possible : 
+            Clair
+            Sombre
+        Fonctionnement :
+            Afficher un mode du thème en fonction de la valeur sélectionnée
+                Si <Thème> est égale à <Clair> afficher les pages avec un mode clair
+                Si <Thème> est égale à <Sombre> afficher les pages avec un mode sombre
+    Langue  :
+        Description : Langue de l'interface utilisateur
+        Aide : Langue de l'interface utilisateur
+        Type : caractère (sélection)
+        Valeur possible : 
+            English (valeur par défaut)
+            Français
+        Fonctionnement :
+            Affichage les textes en fonction de la langue
+                Si <Langue> est égale à <English> afficher les textes en anglais
+                Si <Langue> est égale à <Français> afficher les textes en français
+    Fuseau horaire  :
+        Description : Fuseau horaire pour l'affichage des dates et heures
+        Aide : Fuseau horaire pour l'affichage des dates et heures
+        Type : caractère (sélection)
+        Valeur possible : 
+            UTC (l'heure actuel) (valeur par défaut)
+            Europe/Paris (l'heure actuel) 
+        Fonctionnement :
+            Affichage les dates et heures en fonction du fuseau horaire
+
+Une page formulaire avec les groupes suivants :
+
+    Apparence :
+        Ajouter les champs :
+            Thème 
+        Ajouter un exemple d'affichage du thème
+    Localisation :
+        Ajouter les champs :
+            Langue
+            Fuseau horaire
+        Ajouter un exemple d'affichage en fonction de la langue et du fuseau horaire
+    Données de démonstration :
+        Texte : Générer des données d'exemple pour explorer les fonctionnalités de la plateforme
+        Bouton : Générer des données de démonstration
+            Fonctionnement : 
+                Créer des données de démonstration pour les Agent opérationnel - Agent Conversationnel - Connaissance - Point de terminaison - Espace de travail - Flux de travail - Planification
+    Ajouter un bouton <Annuler>
+        Annuler les paramètres modifiés
+    Ajouter un bouton <Enregistrer>
+        Enregistrer Les paramètres modifiés
+
+Profils
+Nom : Profils
+
+Description : gérer les informations de connexion des utilisateurs.
+Propriétés :
+
+    Adresse mail : unique
+    Mot de passe : chiffré
+    Nom complet (optionnel)
+    Rôle : Administrateur / Utilisateur
+    Date de création
+    Dernière connexion
+
+Page Liste :
+
+    Afficher la liste des utilisateurs avec : Mail – Rôle – Dernière connexion
+    Barre de recherche
+    Bouton « Ajouter un profil »
+
+Page Formulaire :
+
+    Adresse mail
+    Mot de passe (avec confirmation)
+    Rôle (sélection)
+    Sauvegarder / Annuler
+
+
+BACKEND
+Technologie :
+Technologie : FastAPI / DSPy
+
+Nom de l'application : BigApps Agentic Plateforme
+
+Gérer les enregistrements suivants :
+
+    Agent opérationnel
+    Agent Conversationnel 
+    Connaissance
+    Point de terminaison
+    Espace de travail 
+    Flux de travail 
+    Planification
+
+    Configuration
+    Profils
+
+Organisation en modules par ressource.
+
+Chaque enregistrement (Agent Opérationnel, Connaissance, Planification, etc.) doit :
+
+    Avoir un CRUD complet (create, read, update, delete).
+    Enregistrer les métadonnées (Créateur, Dernière modification, Membres, Dates).
+    Avoir des endpoints REST sous /api/{ressource}.
+    Utiliser JWT Auth pour gérer l’authentification des utilisateurs.
+
+backend/
+
+│── app/
+
+│   ├── main.py               # point d'entrée FastAPI
+
+│   ├── core/                 # noyau commun
+
+│   │   ├── config.py         # configuration globale
+
+│   │   ├── database.py       # gestion multi-bases (Postgres, CouchDB, Qdrant, Mongo)
+
+│   │   ├── security.py       # authentification / JWT
+
+│   │   └── scheduler.py      # gestionnaire de planification (APScheduler)
+
+│   │
+
+│   ├── modules/              # chaque ressource a son dossier
+
+│   │   ├── agent_operationnel/
+
+│   │   │   ├── models.py     # modèles (SQLAlchemy / CouchDB / autres)
+
+│   │   │   ├── schemas.py    # pydantic schemas
+
+│   │   │   ├── routes.py     # routes FastAPI (endpoints REST)
+
+│   │   │   ├── services.py   # logique métier
+
+│   │   │   └── __init__.py
+
+│   │   │
+
+│   │   ├── agent_conversationnel/
+
+│   │   │   ├── models.py
+
+│   │   │   ├── schemas.py
+
+│   │   │   ├── routes.py
+
+│   │   │   ├── services.py
+
+│   │   │   └── __init__.py
+
+│   │   │
+
+│   │   ├── connaissance/
+
+│   │   │   ├── models.py
+
+│   │   │   ├── schemas.py
+
+│   │   │   ├── routes.py
+
+│   │   │   ├── services.py
+
+│   │   │   └── __init__.py
+
+│   │   │
+
+│   │   ├── point_terminaison/
+
+│   │   │   ├── models.py
+
+│   │   │   ├── schemas.py
+
+│   │   │   ├── routes.py
+
+│   │   │   ├── services.py
+
+│   │   │   └── __init__.py
+
+│   │   │
+
+│   │   ├── planification/
+
+│   │   │   ├── models.py
+
+│   │   │   ├── schemas.py
+
+│   │   │   ├── routes.py
+
+│   │   │   ├── services.py   # logique avec APScheduler
+
+│   │   │   └── __init__.py
+
+│   │   │
+
+│   │   ├── profils/
+
+│   │   │   ├── models.py
+
+│   │   │   ├── schemas.py
+
+│   │   │   ├── routes.py
+
+│   │   │   ├── services.py
+
+│   │   │   └── __init__.py
+
+│   │   │
+
+│   │   └── configuration/
+
+│   │       ├── models.py
+
+│   │       ├── schemas.py
+
+│   │       ├── routes.py
+
+│   │       ├── services.py
+
+│   │       └── __init__.py
+
+│   │
+
+│   └── shared/               # éléments réutilisables
+
+│       ├── utils.py
+
+│       ├── exceptions.py
+
+│       └── dependencies.py
+
+│
+
+└── requirements.txt
+
+

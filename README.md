@@ -1,45 +1,104 @@
-# DSPy Agent Manager
+# BigApps Agentic Plateforme
 
-Système complet de gestion d'agents IA avec deux types d'agents (opérationnels et conversationnels), base de connaissances intégrée, backend FastAPI et interface moderne Next.js.
+Une plateforme complète d'agents IA pour l'automatisation et la conversation, construite avec FastAPI, DSPy et Next.js 14.
 
-## 🏗️ Architecture
+## 🚀 Fonctionnalités
+
+### Modules Backend
+- **Agents Opérationnels** : Agents IA pour l'exécution de tâches automatisées
+- **Agents Conversationnels** : Agents IA pour la discussion et l'interaction
+- **Gestion des Connaissances** : Stockage et indexation des connaissances
+- **Points de Terminaison** : Gestion des APIs externes
+- **Planification** : Programmation automatique des tâches
+- **Espaces de Travail** : Collaboration entre utilisateurs et agents
+- **Flux de Travail** : Orchestration visuelle des processus
+- **Configuration** : Paramètres système et IA
+- **Authentification JWT** : Système de sécurité complet
+
+### Frontend Next.js 14
+- **Interface Moderne** : Composants Tailwind CSS et Radix UI
+- **Navigation Intuitive** : Sidebar avec contrôle d'accès par rôle
+- **Gestion d'État** : Zustand pour la gestion des données
+- **Authentification** : Pages de connexion/inscription intégrées
+- **Responsive Design** : Compatible mobile et desktop
+
+## 🛠 Technologies
+
+### Backend
+- **FastAPI** : Framework web moderne et performant
+- **DSPy** : Framework pour les prompts et chaînes LLM
+- **PostgreSQL** : Base de données relationnelle pour les utilisateurs
+- **CouchDB** : Base de données NoSQL pour les agents et discussions
+- **Qdrant** : Base de données vectorielle pour les embeddings
+- **MongoDB** : Base de données pour la configuration
+- **JWT** : Authentification sécurisée
+
+### Frontend
+- **Next.js 14** : Framework React avec App Router
+- **TypeScript** : Développement type-safe
+- **Tailwind CSS** : Styling utilitaire
+- **Radix UI** : Composants accessibles
+- **Zustand** : Gestion d'état légère
+- **Axios** : Client HTTP avec intercepteurs
+
+## 📁 Structure du Projet
 
 ```
-project_dspy/
-├── backend/                    # Backend FastAPI
+project_dspy_v2/
+├── backend/
+│   ├── app/
+│   │   ├── core/                 # Configuration, sécurité, BDD
+│   │   ├── modules/              # Modules métier
+│   │   │   ├── agent_operationnel/
+│   │   │   ├── agent_conversationnel/
+│   │   │   ├── connaissance/
+│   │   │   ├── point_terminaison/
+│   │   │   ├── planification/
+│   │   │   ├── profils/
+│   │   │   ├── configuration/
+│   │   │   ├── espace_travail/
+│   │   │   └── flux_travail/
+│   │   └── shared/               # Utilitaires partagés
+│   ├── requirements.txt
+│   └── .env.example
+├── frontend/
 │   ├── src/
-│   │   ├── agents/            # Système d'agents DSPy
-│   │   │   ├── agent_types.py # Types d'agents (opérationnel/conversationnel)
-│   │   │   ├── base.py        # Classes de base
-│   │   │   ├── manager.py     # Gestionnaire d'agents
-│   │   │   └── orchestrator.py # Orchestrateur Agno
-│   │   ├── api/              # Routes API REST
-│   │   ├── config/           # Configuration
-│   │   ├── database/         # Connexion MongoDB
-│   │   ├── knowledge/        # Base de connaissances
-│   │   └── models/           # Modèles Pydantic
-│   ├── main.py              # Application FastAPI
-│   └── docker-compose.yml   # Configuration Docker
-├── frontend/                 # Frontend Next.js
-│   └── frontend-app/
-│       ├── src/
-│       │   ├── app/         # Pages Next.js
-│       │   ├── components/  # Composants React
-│       │   └── lib/         # Utilitaires et API client
-│       └── package.json
+│   │   ├── app/                  # Pages Next.js 14
+│   │   ├── components/           # Composants React
+│   │   │   ├── ui/              # Composants UI réutilisables
+│   │   │   ├── layout/          # Layout et navigation
+│   │   │   └── modules/         # Composants spécifiques aux modules
+│   │   ├── stores/               # État global Zustand
+│   │   ├── types/                # Types TypeScript
+│   │   └── lib/                  # Utilitaires et configuration API
+│   ├── package.json
+│   └── .env.example
+├── docker-compose.yml
 └── README.md
 ```
 
 ## 🚀 Installation et Démarrage
 
-### 1. Backend (FastAPI)
+### Prérequis
+- Python 3.9+
+- Node.js 18+
+- Docker et Docker Compose
 
-```bash
-# Naviguer vers le backend
-cd backend
+### 1. Cloner le projet
+\`\`\`bash
+git clone <repository-url>
+cd project_dspy_v2
+\`\`\`
 
-# Démarrer MongoDB avec Docker
+### 2. Démarrer les bases de données
+\`\`\`bash
 docker-compose up -d
+\`\`\`
+
+### 3. Configuration Backend
+\`\`\`bash
+cd backend
+cp .env.example .env
 
 # Créer l'environnement virtuel Python
 python -m venv .venv
@@ -47,300 +106,159 @@ python -m venv .venv
 # ou
 source .venv/bin/activate  # Linux/Mac
 
-# Installer les dépendances Python
+# Modifier les variables d'environnement dans .env
 pip install -r requirements.txt
+\`\`\`
 
-# Configuration
-cp .env.example .env
-# Éditer .env avec vos clés API (OPENAI_API_KEY obligatoire)
-
-# Lancer le backend
-python main.py
-```
-
-### 2. Frontend (Next.js)
-
-```bash
-# Naviguer vers le frontend
+### 4. Configuration Frontend
+\`\`\`bash
 cd frontend
-
-# Installer les dépendances Node.js
+cp .env.example .env.local
+# Modifier NEXT_PUBLIC_API_URL si nécessaire
 npm install
+\`\`\`
 
-# Lancer le frontend en mode développement
+### 5. Démarrage des services
+
+#### Backend (Terminal 1)
+\`\`\`bash
+cd backend
+uvicorn app.main:app --reload --port 8000
+\`\`\`
+
+#### Frontend (Terminal 2)
+\`\`\`bash
+cd frontend
 npm run dev
-```
+\`\`\`
 
-### 3. Accès aux services
-
-- **Interface web** : http://localhost:3000
-- **API backend** : http://localhost:8000
+### 6. Accès à l'application
+- **Frontend** : http://localhost:3000
+- **API Backend** : http://localhost:8000
 - **Documentation API** : http://localhost:8000/docs
-- **MongoDB Interface** : http://localhost:8081 (admin/admin)
 
-### Méthode 2: Installation manuelle
+## 🔧 Configuration
 
-1. **Installer MongoDB localement**
-```bash
-# Suivre les instructions officielles MongoDB
-# https://docs.mongodb.com/manual/installation/
-```
+### Variables d'environnement Backend (.env)
+\`\`\`bash
+POSTGRES_URL=postgresql://user:password@localhost/bigapps_agentic
+COUCHDB_URL=http://admin:password@localhost:5984
+QDRANT_URL=http://localhost:6333
+MONGODB_URL=mongodb://localhost:27017/bigapps_agentic
+SECRET_KEY=your-secret-key-change-in-production
+ANTHROPIC_API_KEY=your-anthropic-api-key
+\`\`\`
 
-2. **Modifier la configuration**
-```env
-# Dans .env
-MONGODB_URL=mongodb://localhost:27017
-```
+### Variables d'environnement Frontend (.env.local)
+\`\`\`bash
+NEXT_PUBLIC_API_URL=http://localhost:8000
+\`\`\`
 
-3. **Suivre les étapes 3-6 de la méthode Docker**
+## 📊 Bases de Données
 
-## 🐳 Services Docker
+### PostgreSQL (Profils utilisateurs)
+- **Port** : 5432
+- **Schéma** : Tables relationnelles pour utilisateurs et rôles
 
-Le fichier `docker-compose.yml` fournit :
+### CouchDB (Agents et discussions)
+- **Port** : 5984
+- **Interface** : http://localhost:5984/_utils
+- **Structure** : Documents JSON avec vues pour les requêtes
 
-### MongoDB
+### Qdrant (Embeddings)
+- **Port** : 6333
+- **API** : http://localhost:6333
+- **Usage** : Stockage des embeddings de connaissances
+
+### MongoDB (Configuration)
 - **Port** : 27017
-- **Base de données** : dspy_agents  
-- **Utilisateur** : dspy_user
-- **Mot de passe** : dspy_password
-- **Volume persistant** pour les données
+- **Collection** : configurations
+- **Usage** : Paramètres système et IA
 
-### Mongo Express (Interface Web)
-- **Port** : 8081
-- **URL** : http://localhost:8081
-- **Login** : admin / admin
-- Interface graphique pour MongoDB
+## 🔐 Authentification
 
-### Commandes Docker utiles
+### Système JWT
+- **Durée de vie** : 8 jours par défaut
+- **Rôles** : `administrateur`, `utilisateur`
+- **Endpoints protégés** : Tous sauf login/register
 
-```bash
-# Démarrer les services
-docker-compose up -d
-
-# Voir les logs
-docker-compose logs -f
-
-# Arrêter les services
-docker-compose down
-
-# Arrêter et supprimer les volumes
-docker-compose down -v
-```
-
-## ⚙️ Configuration
-
-Créer le fichier `.env` basé sur `.env.example` :
-
-```env
-# OpenAI (obligatoire)
-OPENAI_API_KEY=sk-...
-
-# MongoDB (avec Docker Compose)
-MONGODB_URL=mongodb://dspy_user:dspy_password@localhost:27017/dspy_agents
-
-# Ou MongoDB local sans auth
-# MONGODB_URL=mongodb://localhost:27017
-
-# Autres configurations
-DATABASE_NAME=dspy_agents
-SECRET_KEY=votre-clé-secrète-unique
-DEBUG=True
-```
+### Contrôle d'accès
+- **Administrateur** : Accès complet, y compris configuration
+- **Utilisateur** : Accès aux ressources dont il est membre ou créateur
 
 ## 🎯 Utilisation
 
-### Interface Web
+### 1. Connexion
+1. Accédez à http://localhost:3000
+2. Créez un compte ou connectez-vous
+3. Vous êtes redirigé vers le dashboard
 
-1. **Démarrer l'application**
-```bash
-python main.py
-```
+### 2. Création d'un Agent Opérationnel
+1. Cliquez sur "Agent opérationnel" dans la sidebar
+2. Cliquez sur "Créer un Agent Opérationnel"
+3. Remplissez le formulaire (nom, description)
+4. Accédez à l'interface de chat pour interagir
 
-2. **Accéder à l'interface**
-→ http://localhost:8000
+### 3. Ajout de Connaissances
+1. Cliquez sur "Connaissance" dans la sidebar
+2. Ajoutez des connaissances (texte, fichier, ou lien BDD)
+3. Liez-les à vos agents dans l'onglet "Sources"
 
-3. **Interface MongoDB (optionnel)**
-→ http://localhost:8081
-
-### Fonctionnalités
-
-- **Chat interactif** avec agents IA
-- **Workflows de recherche** automatisés
-- **Workflows personnalisés** avec JSON
-- **Monitoring temps réel** des agents
-- **Historique complet** des conversations
-- **Métriques de performance**
-
-### API Endpoints
-
-#### Agents
-- `POST /api/v1/agents/operational` - Créer un agent opérationnel
-- `POST /api/v1/agents/conversational` - Créer un agent conversationnel
-- `GET /api/v1/agents/list` - Liste tous les agents
-- `POST /api/v1/agents/task` - Exécuter une tâche avec un agent
-- `GET /api/v1/agents/{id}` - Informations d'un agent
-- `DELETE /api/v1/agents/{id}` - Supprimer un agent
-- `GET /api/v1/agents/roles/operational` - Rôles opérationnels disponibles
-- `GET /api/v1/agents/roles/conversational` - Rôles conversationnels disponibles
-
-#### Base de Connaissances
-- `POST /api/v1/knowledge/items` - Créer un élément de connaissance
-- `GET /api/v1/knowledge/items/{id}` - Récupérer un élément
-- `POST /api/v1/knowledge/search` - Rechercher dans la base
-- `GET /api/v1/knowledge/categories` - Liste des catégories
-- `GET /api/v1/knowledge/tags` - Liste des tags
-- `GET /api/v1/knowledge/statistics` - Statistiques de la base
-- `POST /api/v1/knowledge/api/configure` - Configurer une source API
-- `POST /api/v1/knowledge/import/test-data` - Importer données de test
-
-#### Legacy (compatibilité)
-- `POST /api/v1/chat` - Chat avec l'agent legacy
-- `POST /api/v1/workflow/research` - Workflow de recherche
-- `POST /api/v1/workflow/custom` - Workflow personnalisé
-- `GET /api/v1/conversations` - Historique des conversations
-
-## 🤖 Types d'Agents
-
-### Agents Opérationnels
-Conçus pour exécuter des tâches spécifiques et automatisées :
-- **RESEARCHER** - Recherche d'informations et analyse documentaire
-- **ANALYST** - Analyse de données, statistiques et métriques
-- **WRITER** - Rédaction et génération de contenu
-- **VALIDATOR** - Validation, vérification et contrôle qualité
-- **DATA_PROCESSOR** - Traitement et transformation de données
-- **FILE_MANAGER** - Gestion de fichiers et documents
-- **API_CALLER** - Intégration avec APIs externes
-
-### Agents Conversationnels
-Conçus pour des interactions naturelles et personnalisées :
-- **ASSISTANT** - Assistant personnel général
-- **ADVISOR** - Conseil personnalisé et guidance
-- **MENTOR** - Accompagnement pédagogique
-- **SUPPORT** - Support client et assistance
-- **EXPERT** - Expertise technique spécialisée
-
-## 📊 Fonctionnalités Avancées
-
-### Architecture Multi-Agents
-- **Agents Opérationnels** : Spécialisés dans l'exécution de tâches automatisées
-- **Agents Conversationnels** : Optimisés pour les interactions naturelles
-- **Configuration flexible** : Personnalités, températures, contextes personnalisés
-- **Base de connaissances intégrée** : Chaque agent peut accéder à des connaissances spécialisées
-
-### Base de Connaissances Intelligente
-- **Sources multiples** : Manuel, API, fichiers, web
-- **Recherche avancée** : Full-text, par catégories, par tags
-- **APIs externes** : Intégration avec sources de données externes
-- **Statistiques** : Suivi des performances et utilisation
-
-### Interface Moderne Next.js
-- **Design responsive** : Interface adaptative moderne
-- **Gestion d'agents** : Création, configuration et suppression d'agents
-- **Chat en temps réel** : Interface de conversation intuitive
-- **Exécution de tâches** : Interface spécialisée pour les agents opérationnels
-- **Base de connaissances** : Gestion complète des connaissances
-
-### Backend FastAPI Performant
-- **API REST complète** : Documentation automatique avec Swagger
-- **Validation Pydantic** : Modèles de données typés et validés
-- **Persistance MongoDB** : Stockage performant et scalable
-- **Architecture modulaire** : Code organisé et maintenable
+### 4. Configuration (Administrateurs)
+1. Accédez à "Configuration" dans la sidebar
+2. Configurez le modèle IA, clé API, température
+3. Définissez le prompt système par défaut
 
 ## 🔧 Développement
 
-### Tests
-```bash
-pytest
-```
+### Structure des modules Backend
+Chaque module suit le pattern MVC :
+- **models.py** : Modèles de données (SQLAlchemy pour PostgreSQL)
+- **schemas.py** : Schémas Pydantic pour validation
+- **services.py** : Logique métier
+- **routes.py** : Endpoints FastAPI
 
-### Formatage du code
-```bash
-black src/
-flake8 src/
-```
+### Ajout d'un nouveau module
+1. Créer le dossier dans `backend/app/modules/`
+2. Implémenter les 4 fichiers (models, schemas, services, routes)
+3. Ajouter le router dans `main.py`
+4. Créer les composants frontend correspondants
 
-### Exemple d'utilisation programmatique
+## 🚀 Déploiement
 
-```python
-from src.agents import AgentManager, AgnoOrchestrator
+### Docker
+Le projet inclut un `docker-compose.yml` pour les bases de données. Pour un déploiement complet :
 
-# Initialiser
-agent_manager = AgentManager()
-orchestrator = AgnoOrchestrator(agent_manager)
+1. Créer des Dockerfiles pour backend et frontend
+2. Configurer les variables d'environnement de production
+3. Utiliser un reverse proxy (nginx)
+4. Configurer HTTPS et la sécurité
 
-# Créer un workflow
-workflow_id = await orchestrator.create_research_workflow("IA en 2024")
-
-# Exécuter
-results = await orchestrator.execute_workflow(workflow_id)
-```
-
-## 📈 Monitoring et Logs
-
-L'application fournit :
-- Statut des agents en temps réel
-- Métriques de succès/échec des tâches
-- Temps d'exécution moyen
-- Logs détaillés avec niveaux configurables
-- Historique complet des interactions
-
-## 🛡️ Sécurité
-
-- Variables d'environnement pour les secrets
-- Validation Pydantic stricte
-- Authentification MongoDB
-- Gestion d'erreurs robuste
-- Logs sécurisés (pas de secrets)
-
-## 🚨 Dépannage
-
-### Erreurs communes
-
-**MongoDB non accessible**
-```bash
-# Vérifier que Docker est démarré
-docker-compose ps
-
-# Redémarrer les services
-docker-compose restart
-```
-
-**Erreur OpenAI API**
-```bash
-# Vérifier la clé API dans .env
-echo $OPENAI_API_KEY
-```
-
-**Port déjà utilisé**
-```bash
-# Modifier le port dans .env ou docker-compose.yml
-PORT=8001
-```
-
-### Logs utiles
-
-```bash
-# Logs de l'application
-tail -f logs/app.log
-
-# Logs Docker
-docker-compose logs mongodb
-```
+### Variables de production
+- Modifier `SECRET_KEY` avec une clé sécurisée
+- Configurer les URLs de bases de données
+- Ajouter les clés API des services IA
+- Configurer CORS pour le domaine de production
 
 ## 🤝 Contribution
 
 1. Fork le projet
-2. Créer une branche feature (`git checkout -b feature/AmazingFeature`)
-3. Commit les changements (`git commit -m 'Add AmazingFeature'`)
-4. Push vers la branche (`git push origin feature/AmazingFeature`)
+2. Créer une branche feature
+3. Commiter les modifications
+4. Pousser vers la branche
 5. Ouvrir une Pull Request
 
-## 📄 Licence
+## 📝 License
 
-MIT License - voir le fichier LICENSE
+Ce projet est sous licence MIT. Voir le fichier LICENSE pour plus de détails.
 
-## 🔗 Liens Utiles
+## 🆘 Support
 
-- [Documentation DSPy](https://github.com/stanfordnlp/dspy)
-- [FastAPI Documentation](https://fastapi.tiangolo.com/)
-- [MongoDB Documentation](https://docs.mongodb.com/)
+Pour toute question ou problème :
+1. Consultez la documentation API : http://localhost:8000/docs
+2. Vérifiez les logs des containers Docker
+3. Ouvrez une issue sur le repository
+
+---
+
+**Développé avec ❤️ par l'équipe BigApps**
