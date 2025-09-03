@@ -5,8 +5,29 @@ import asyncio
 import subprocess
 import sys
 import os
+import logging
 from app.core.config import settings
 from app.core.database import init_databases
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(sys.stdout),
+        logging.FileHandler('backend.log')
+    ]
+)
+
+# Set specific loggers to INFO level
+logging.getLogger("app.modules.profils").setLevel(logging.INFO)
+logging.getLogger("app.modules.agent_operationnel").setLevel(logging.INFO)
+logging.getLogger("app.modules.agent_conversationnel").setLevel(logging.INFO)
+logging.getLogger("app.modules.connaissance").setLevel(logging.INFO)
+logging.getLogger("app.modules.point_terminaison").setLevel(logging.INFO)
+logging.getLogger("app.core.security").setLevel(logging.INFO)
+logging.getLogger("app.shared.utils").setLevel(logging.INFO)
+logging.getLogger("uvicorn.access").setLevel(logging.INFO)
 from app.modules.agent_operationnel.routes import router as agent_op_router
 from app.modules.agent_conversationnel.routes import router as agent_conv_router
 from app.modules.connaissance.routes import router as connaissance_router

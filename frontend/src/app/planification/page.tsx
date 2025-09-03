@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { Planification } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 export default function PlanificationListPage() {
@@ -33,7 +33,7 @@ export default function PlanificationListPage() {
   const fetchPlanifications = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/planifications/')
+      const response = await apiClient.planification.getAll()
       setPlanifications(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement des planifications:', error)
@@ -47,7 +47,7 @@ export default function PlanificationListPage() {
 
     try {
       setIsCreating(true)
-      const response = await api.post('/api/planifications/', createData)
+      const response = await apiClient.planification.create(createData)
       setPlanifications([...planifications, response.data])
       setShowCreateModal(false)
       setCreateData({
@@ -67,7 +67,7 @@ export default function PlanificationListPage() {
     if (!confirm('Êtes-vous sûr de vouloir supprimer cette planification ?')) return
 
     try {
-      await api.delete(`/api/planifications/${id}`)
+      await apiClient.planification.delete(id)
       setPlanifications(planifications.filter(p => p.id !== id))
     } catch (error) {
       console.error('Erreur lors de la suppression:', error)

@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@/components/ui/tabs'
 import { Configuration } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 
 export default function ConfigurationPage() {
   const [config, setConfig] = React.useState<Configuration | null>(null)
@@ -42,7 +42,7 @@ export default function ConfigurationPage() {
   const fetchConfiguration = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/configuration/')
+      const response = await apiClient.configuration.get()
       setConfig(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement de la configuration:', error)
@@ -54,7 +54,7 @@ export default function ConfigurationPage() {
   const handleSave = async () => {
     try {
       setSaving(true)
-      const response = await api.post('/api/configuration/', formData)
+      const response = await apiClient.configuration.update(formData)
       setConfig(response.data)
       alert('Configuration sauvegardée avec succès!')
     } catch (error) {

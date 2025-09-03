@@ -1,0 +1,63 @@
+INFO:     127.0.0.1:11601 - "GET /api/agent-conversationnel/ HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 426, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 84, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\fastapi\applications.py", line 1106, in __call__
+    await super().__call__(scope, receive, send)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\applications.py", line 122, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 184, in __call__
+    raise exc
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\middleware\errors.py", line 162, in __call__
+    await self.app(scope, receive, _send)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\middleware\cors.py", line 146, in simple_response
+    await self.app(scope, receive, send)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 79, in __call__
+    raise exc
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 68, in __call__
+    await self.app(scope, receive, sender)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 20, in __call__
+    raise e
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 17, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\routing.py", line 718, in __call__
+    await route.handle(scope, receive, send)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\routing.py", line 276, in handle
+    await self.app(scope, receive, send)
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\starlette\routing.py", line 66, in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\fastapi\routing.py", line 274, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\fastapi\routing.py", line 191, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\app\modules\agent_conversationnel\routes.py", line 20, in get_all_agents
+    agents = service.get_all_agents(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\app\modules\agent_conversationnel\services.py", line 56, in get_all_agents
+    self.db[f"_design/{view_name}"] = {
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\couchdb\client.py", line 447, in __setitem__
+    status, headers, data = resource.put_json(body=content)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\couchdb\http.py", line 577, in put_json
+    return self._request_json('PUT', path, body=body, headers=headers,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\couchdb\http.py", line 595, in _request_json
+    status, headers, data = self._request(method, path, body=body,
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\couchdb\http.py", line 590, in _request
+    return self.session.request(method, url, body=body,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Maste\ledroide\project_dspy_v2\backend\.venv\Lib\site-packages\couchdb\http.py", line 425, in request
+    raise ResourceConflict(error)
+couchdb.http.ResourceConflict: ('conflict', 'Document update conflict.')

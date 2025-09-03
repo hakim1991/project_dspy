@@ -8,7 +8,7 @@ import { ResultDisplay } from '@/components/results/ResultDisplay'
 import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@/components/ui/tabs'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { AgentOperationnel, ChatMessage, ChatResult } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 
 export default function AgentOperationnelDetailPage() {
   const params = useParams()
@@ -32,7 +32,7 @@ export default function AgentOperationnelDetailPage() {
   const fetchAgent = async () => {
     try {
       setLoading(true)
-      const response = await api.get(`/api/agents-operationnels/${agentId}`)
+      const response = await apiClient.agentOperationnel.getById(agentId)
       setAgent(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement de l\'agent:', error)
@@ -53,7 +53,7 @@ export default function AgentOperationnelDetailPage() {
 
     try {
       // Simulate API call for chat with agent
-      const response = await api.post(`/api/agents-operationnels/${agentId}/chat`, {
+      const response = await apiClient.agentOperationnel.chat(agentId, {
         message,
         files: files?.map(f => ({ name: f.name, size: f.size }))
       })

@@ -39,7 +39,7 @@ async def create_demo_accounts():
         except:
             # Créer le compte administrateur
             admin_data = UserCreate(
-                email="admin@bigapps.com",
+                email="admin@bigapps.fr",
                 password="admin123",
                 confirm_password="admin123",
                 nom_complet="Administrateur BigApps",
@@ -56,7 +56,7 @@ async def create_demo_accounts():
         except:
             # Créer le compte utilisateur
             user_data = UserCreate(
-                email="user@bigapps.com",
+                email="user@bigapps.fr",
                 password="user123",
                 confirm_password="user123",
                 nom_complet="Utilisateur Test",

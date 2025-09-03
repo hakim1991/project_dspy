@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { FluxTravail } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 
 export default function FluxTravailListPage() {
   const router = useRouter()
@@ -30,7 +30,7 @@ export default function FluxTravailListPage() {
   const fetchFlux = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/flux-travail/')
+      const response = await apiClient.fluxTravail.getAll()
       setFlux(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement des flux:', error)
@@ -44,7 +44,7 @@ export default function FluxTravailListPage() {
 
     try {
       setIsCreating(true)
-      const response = await api.post('/api/flux-travail/', createData)
+      const response = await apiClient.fluxTravail.create(createData)
       setFlux([...flux, response.data])
       setShowCreateModal(false)
       setCreateData({ nom: '', description: '' })
@@ -60,7 +60,7 @@ export default function FluxTravailListPage() {
     if (!confirm('Êtes-vous sûr de vouloir supprimer ce flux de travail ?')) return
 
     try {
-      await api.delete(`/api/flux-travail/${id}`)
+      await apiClient.fluxTravail.delete(id)
       setFlux(flux.filter(f => f.id !== id))
     } catch (error) {
       console.error('Erreur lors de la suppression:', error)

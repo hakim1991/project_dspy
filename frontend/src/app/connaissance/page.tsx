@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { Connaissance } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 export default function ConnaissanceListPage() {
@@ -32,7 +32,9 @@ export default function ConnaissanceListPage() {
   const fetchConnaissances = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/connaissances/')
+      const response = await apiClient.connaissance.getAll({
+        search: searchQuery || undefined
+      })
       setConnaissances(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement des connaissances:', error)
@@ -46,7 +48,7 @@ export default function ConnaissanceListPage() {
 
     try {
       setIsCreating(true)
-      const response = await api.post('/api/connaissances/', createData)
+      const response = await apiClient.connaissance.create(createData)
       setConnaissances([...connaissances, response.data])
       setShowCreateModal(false)
       setCreateData({ nom: '', type: 'Texte', description: '' })
@@ -62,7 +64,7 @@ export default function ConnaissanceListPage() {
     if (!confirm('Êtes-vous sûr de vouloir supprimer cette connaissance ?')) return
 
     try {
-      await api.delete(`/api/connaissances/${id}`)
+      await apiClient.connaissance.delete(id)
       setConnaissances(connaissances.filter(connaissance => connaissance.id !== id))
     } catch (error) {
       console.error('Erreur lors de la suppression:', error)

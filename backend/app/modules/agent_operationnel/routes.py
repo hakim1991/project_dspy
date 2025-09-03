@@ -1,11 +1,15 @@
 from fastapi import APIRouter, Depends, UploadFile, File
 from typing import List, Optional
+import logging
 from app.core.security import get_current_user
 from app.modules.agent_operationnel.schemas import (
     AgentOperationnelCreate, AgentOperationnelUpdate, AgentOperationnelResponse,
     ChatRequest, ChatResponse
 )
 from app.modules.agent_operationnel.services import AgentOperationnelService
+
+# Configure logger
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
@@ -17,14 +21,22 @@ async def get_all_agents(
     search: Optional[str] = None,
     current_user: dict = Depends(get_current_user)
 ):
-    service = AgentOperationnelService()
-    agents = service.get_all_agents(
-        user_id=current_user["user_id"],
-        user_role=current_user["role"],
-        skip=skip,
-        limit=limit
-    )
-    return agents
+    logger.info(f"📋 Récupération des agents pour l'utilisateur: {current_user['user_id']} (rôle: {current_user['role']})")
+    logger.info(f"🔍 Paramètres: skip={skip}, limit={limit}, search={search}")
+    
+    try:
+        service = AgentOperationnelService()
+        agents = service.get_all_agents(
+            user_id=current_user["user_id"],
+            user_role=current_user["role"],
+            skip=skip,
+            limit=limit
+        )
+        logger.info(f"✅ {len(agents)} agents trouvés")
+        return agents
+    except Exception as e:
+        logger.error(f"❌ Erreur lors de la récupération des agents: {str(e)}")
+        raise
 
 
 @router.post("/", response_model=AgentOperationnelResponse)

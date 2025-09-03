@@ -1,12 +1,16 @@
 from datetime import datetime
 from typing import List, Optional, Dict, Any
 from uuid import uuid4
+import logging
 from app.core.database import get_couch_db
-from app.shared.utils import create_metadata, update_metadata, check_user_access
+from app.shared.utils import create_metadata, update_metadata, check_user_access, create_or_update_view
 from app.shared.exceptions import NotFoundError, ForbiddenError
 from app.modules.agent_operationnel.schemas import (
     AgentOperationnelCreate, AgentOperationnelUpdate, StatutAgent
 )
+
+# Configure logger
+logger = logging.getLogger(__name__)
 
 
 class AgentOperationnelService:
@@ -14,11 +18,18 @@ class AgentOperationnelService:
         self.db = get_couch_db()
 
     def create_agent(self, agent_data: AgentOperationnelCreate, user_id: str) -> Dict[str, Any]:
+        logger.info(f"🤖 Création d'un agent opérationnel par l'utilisateur: {user_id}")
+        logger.info(f"📋 Données de l'agent: nom='{agent_data.nom}', description='{agent_data.description}'")
+        
         agent_id = str(uuid4())
+        logger.info(f"🆔 ID généré pour l'agent: {agent_id}")
+        
         metadata = create_metadata(user_id)
+        logger.info(f"📝 Métadonnées créées: {metadata}")
         
         agent_doc = {
             "_id": agent_id,
+            "id": agent_id,  # Add id field for response compatibility
             "type": "agent_operationnel",
             "nom": agent_data.nom,
             "description": agent_data.description,
@@ -28,7 +39,15 @@ class AgentOperationnelService:
             **metadata
         }
         
-        self.db[agent_id] = agent_doc
+        logger.info(f"📄 Document à sauvegarder: {agent_doc}")
+        
+        try:
+            self.db[agent_id] = agent_doc
+            logger.info(f"✅ Agent sauvegardé avec succès: {agent_id}")
+        except Exception as e:
+            logger.error(f"❌ Erreur lors de la sauvegarde: {str(e)}")
+            raise
+        
         return agent_doc
 
     def get_agent(self, agent_id: str, user_id: str, user_role: str = "user") -> Dict[str, Any]:
@@ -45,30 +64,58 @@ class AgentOperationnelService:
             raise NotFoundError("Agent opérationnel non trouvé")
 
     def get_all_agents(self, user_id: str, user_role: str = "user", skip: int = 0, limit: int = 100) -> List[Dict[str, Any]]:
+        logger.info(f"📋 Récupération de tous les agents pour user_id: {user_id}, role: {user_role}")
+        
         view_name = "agents_operationnels"
         
-        # Create view if it doesn't exist
-        if view_name not in self.db:
-            map_function = """
-            function(doc) {
-                if (doc.type === 'agent_operationnel') {
-                    emit(doc.date_creation, doc);
-                }
+        # Créer la vue de manière sécurisée
+        map_function = """
+        function(doc) {
+            if (doc.type === 'agent_operationnel') {
+                emit(doc.date_creation, doc);
             }
-            """
-            self.db[f"_design/{view_name}"] = {
-                "views": {
-                    "by_date": {"map": map_function}
-                }
-            }
+        }
+        """
+        create_or_update_view(self.db, view_name, map_function)
 
-        results = []
-        for row in self.db.view(f"{view_name}/by_date", descending=True, skip=skip, limit=limit):
-            agent = row.value
-            if check_user_access(agent, user_id, user_role):
-                results.append(agent)
-        
-        return results
+        try:
+            logger.info(f"🔍 Interrogation de la vue: {view_name}/by_date")
+            results = []
+            
+            view_results = list(self.db.view(f"{view_name}/by_date", descending=True, skip=skip, limit=limit))
+            logger.info(f"📊 Nombre total de documents dans la vue: {len(view_results)}")
+            
+            for row in view_results:
+                agent = row.value
+                logger.info(f"🤖 Agent trouvé: {agent.get('nom', 'Sans nom')} (ID: {agent.get('id', 'Pas d\'ID')})")
+                
+                if check_user_access(agent, user_id, user_role):
+                    logger.info(f"✅ Accès autorisé pour l'agent: {agent.get('nom', 'Sans nom')}")
+                    results.append(agent)
+                else:
+                    logger.info(f"❌ Accès refusé pour l'agent: {agent.get('nom', 'Sans nom')}")
+            
+            logger.info(f"✅ {len(results)} agents accessibles trouvés")
+            return results
+            
+        except Exception as e:
+            logger.error(f"❌ Erreur lors de l'interrogation de la vue: {str(e)}")
+            # Fallback: query all documents manually
+            logger.info("🔄 Fallback: recherche manuelle dans tous les documents")
+            
+            results = []
+            for doc_id in self.db:
+                try:
+                    doc = self.db[doc_id]
+                    if doc.get("type") == "agent_operationnel":
+                        logger.info(f"🤖 Document agent trouvé: {doc.get('nom', 'Sans nom')}")
+                        if check_user_access(doc, user_id, user_role):
+                            results.append(doc)
+                except Exception as doc_error:
+                    logger.warning(f"⚠️ Erreur avec le document {doc_id}: {str(doc_error)}")
+                    
+            logger.info(f"✅ Fallback: {len(results)} agents trouvés")
+            return results
 
     def update_agent(self, agent_id: str, agent_data: AgentOperationnelUpdate, user_id: str, user_role: str = "user") -> Dict[str, Any]:
         agent = self.get_agent(agent_id, user_id, user_role)

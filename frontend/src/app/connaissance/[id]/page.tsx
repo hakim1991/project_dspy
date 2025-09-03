@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { FileUpload } from '@/components/ui/file-upload'
 import { Connaissance } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 export default function ConnaissanceDetailPage() {
@@ -48,7 +48,7 @@ export default function ConnaissanceDetailPage() {
   const fetchConnaissance = async () => {
     try {
       setLoading(true)
-      const response = await api.get(`/api/connaissances/${connaissanceId}`)
+      const response = await apiClient.connaissance.getById(connaissanceId)
       setConnaissance(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement de la connaissance:', error)
@@ -62,7 +62,7 @@ export default function ConnaissanceDetailPage() {
 
     try {
       setSaving(true)
-      const response = await api.put(`/api/connaissances/${connaissanceId}`, formData)
+      const response = await apiClient.connaissance.update(connaissanceId, formData)
       setConnaissance(response.data)
       setIsEditing(false)
     } catch (error) {

@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { AgentConversationnel } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 export default function AgentConversationnelListPage() {
@@ -28,7 +28,9 @@ export default function AgentConversationnelListPage() {
   const fetchAgents = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/agents-conversationnels/')
+      const response = await apiClient.agentConversationnel.getAll({
+        search: searchQuery || undefined
+      })
       setAgents(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement des agents:', error)
@@ -42,7 +44,7 @@ export default function AgentConversationnelListPage() {
 
     try {
       setIsCreating(true)
-      const response = await api.post('/api/agents-conversationnels/', createData)
+      const response = await apiClient.agentConversationnel.create(createData)
       setAgents([...agents, response.data])
       setShowCreateModal(false)
       setCreateData({ nom: '', description: '' })
@@ -58,7 +60,7 @@ export default function AgentConversationnelListPage() {
     if (!confirm('Êtes-vous sûr de vouloir supprimer cet agent ?')) return
 
     try {
-      await api.delete(`/api/agents-conversationnels/${id}`)
+      await apiClient.agentConversationnel.delete(id)
       setAgents(agents.filter(agent => agent.id !== id))
     } catch (error) {
       console.error('Erreur lors de la suppression:', error)

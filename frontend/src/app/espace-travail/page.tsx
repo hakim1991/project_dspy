@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { EspaceTravail } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 
 export default function EspaceTravailListPage() {
   const router = useRouter()
@@ -30,7 +30,7 @@ export default function EspaceTravailListPage() {
   const fetchEspaces = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/espaces-travail/')
+      const response = await apiClient.espaceTravail.getAll()
       setEspaces(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement des espaces:', error)
@@ -44,7 +44,7 @@ export default function EspaceTravailListPage() {
 
     try {
       setIsCreating(true)
-      const response = await api.post('/api/espaces-travail/', createData)
+      const response = await apiClient.espaceTravail.create(createData)
       setEspaces([...espaces, response.data])
       setShowCreateModal(false)
       setCreateData({ nom: '', description: '' })
@@ -60,7 +60,7 @@ export default function EspaceTravailListPage() {
     if (!confirm('Êtes-vous sûr de vouloir supprimer cet espace de travail ?')) return
 
     try {
-      await api.delete(`/api/espaces-travail/${id}`)
+      await apiClient.espaceTravail.delete(id)
       setEspaces(espaces.filter(espace => espace.id !== id))
     } catch (error) {
       console.error('Erreur lors de la suppression:', error)

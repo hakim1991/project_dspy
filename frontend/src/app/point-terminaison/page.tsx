@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { PointTerminaison } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 export default function PointTerminaisonListPage() {
@@ -34,7 +34,7 @@ export default function PointTerminaisonListPage() {
   const fetchEndpoints = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/points-terminaison/')
+      const response = await apiClient.pointTerminaison.getAll()
       setEndpoints(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement des endpoints:', error)
@@ -48,7 +48,7 @@ export default function PointTerminaisonListPage() {
 
     try {
       setIsCreating(true)
-      const response = await api.post('/api/points-terminaison/', createData)
+      const response = await apiClient.pointTerminaison.create(createData)
       setEndpoints([...endpoints, response.data])
       setShowCreateModal(false)
       setCreateData({
@@ -70,7 +70,7 @@ export default function PointTerminaisonListPage() {
     if (!confirm('Êtes-vous sûr de vouloir supprimer ce point de terminaison ?')) return
 
     try {
-      await api.delete(`/api/points-terminaison/${id}`)
+      await apiClient.pointTerminaison.delete(id)
       setEndpoints(endpoints.filter(endpoint => endpoint.id !== id))
     } catch (error) {
       console.error('Erreur lors de la suppression:', error)
@@ -79,7 +79,7 @@ export default function PointTerminaisonListPage() {
 
   const handleTestEndpoint = async (endpoint: PointTerminaison) => {
     try {
-      const response = await api.post(`/api/points-terminaison/${endpoint.id}/test`)
+      const response = await apiClient.pointTerminaison.test(endpoint.id)
       if (response.data.success) {
         alert('Test réussi!')
       } else {

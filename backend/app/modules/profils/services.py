@@ -1,10 +1,14 @@
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime, timedelta
+import logging
 from app.modules.profils.models import User
 from app.modules.profils.schemas import UserCreate, UserUpdate
 from app.core.security import get_password_hash, verify_password, create_access_token
 from app.shared.exceptions import NotFoundError, ConflictError, ValidationError
+
+# Configure logger
+logger = logging.getLogger(__name__)
 
 
 class UserService:
@@ -43,22 +47,48 @@ class UserService:
             raise ConflictError("Un utilisateur avec cet email existe déjà")
 
     def authenticate_user(self, email: str, password: str) -> User:
+        logger.info(f"🔍 Recherche de l'utilisateur avec l'email: {email}")
+        
         user = self.db.query(User).filter(User.email == email).first()
-        if not user or not verify_password(password, user.hashed_password):
+        if not user:
+            logger.error(f"❌ Aucun utilisateur trouvé avec l'email: {email}")
             return None
+            
+        logger.info(f"✅ Utilisateur trouvé: {user.email}")
+        logger.info(f"🔑 Vérification du mot de passe...")
+        
+        # Vérifier le mot de passe
+        password_valid = verify_password(password, user.hashed_password)
+        logger.info(f"🔐 Hash stocké: {user.hashed_password[:20]}...")
+        
+        if not password_valid:
+            logger.error(f"❌ Mot de passe incorrect pour {email}")
+            return None
+            
+        logger.info(f"✅ Mot de passe correct pour {email}")
         
         # Update last login
         user.derniere_connexion = datetime.utcnow()
         self.db.commit()
+        logger.info(f"✅ Dernière connexion mise à jour pour {email}")
+        
         return user
 
     def create_access_token_for_user(self, user: User) -> str:
+        logger.info(f"🎫 Création du token pour l'utilisateur: {user.email}")
+        
         token_data = {
             "sub": str(user.id),
+            "user_id": str(user.id),  # Ajout explicite de user_id
             "email": user.email,
             "role": user.role
         }
-        return create_access_token(token_data)
+        logger.info(f"📋 Données du token: {token_data}")
+        
+        token = create_access_token(token_data)
+        logger.info(f"✅ Token créé: {token[:50]}...")
+        
+        return token
 
     def get_all_users(self, skip: int = 0, limit: int = 100):
         return self.db.query(User).offset(skip).limit(limit).all()

@@ -6,7 +6,7 @@ import { Layout } from '@/components/layout/Layout'
 import { ChatInterface } from '@/components/chat/ChatInterface'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { AgentConversationnel, ChatMessage } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 
 export default function AgentConversationnelDetailPage() {
   const params = useParams()
@@ -27,7 +27,7 @@ export default function AgentConversationnelDetailPage() {
   const fetchAgent = async () => {
     try {
       setLoading(true)
-      const response = await api.get(`/api/agents-conversationnels/${agentId}`)
+      const response = await apiClient.agentConversationnel.getById(agentId)
       setAgent(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement de l\'agent:', error)

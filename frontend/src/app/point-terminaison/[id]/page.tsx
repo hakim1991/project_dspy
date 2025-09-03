@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { Tabs, TabList, Tab, TabPanels, TabPanel } from '@/components/ui/tabs'
 import { PointTerminaison } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 export default function PointTerminaisonDetailPage() {
@@ -53,7 +53,7 @@ export default function PointTerminaisonDetailPage() {
   const fetchEndpoint = async () => {
     try {
       setLoading(true)
-      const response = await api.get(`/api/points-terminaison/${endpointId}`)
+      const response = await apiClient.pointTerminaison.getById(endpointId)
       setEndpoint(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement de l\'endpoint:', error)
@@ -67,7 +67,7 @@ export default function PointTerminaisonDetailPage() {
 
     try {
       setSaving(true)
-      const response = await api.put(`/api/points-terminaison/${endpointId}`, formData)
+      const response = await apiClient.pointTerminaison.update(endpointId, formData)
       setEndpoint(response.data)
       setIsEditing(false)
     } catch (error) {
@@ -103,10 +103,7 @@ export default function PointTerminaisonDetailPage() {
         }
       }
 
-      const response = await api.post(`/api/points-terminaison/${endpointId}/test`, {
-        headers,
-        body
-      })
+      const response = await apiClient.pointTerminaison.test(endpointId)
 
       setTestResult(response.data)
     } catch (error) {

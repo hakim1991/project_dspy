@@ -33,13 +33,13 @@ class AgentOperationnelUpdate(BaseModel):
 
 class AgentOperationnelResponse(AgentOperationnelBase):
     id: str
-    date_execution: Optional[datetime] = None
+    date_execution: Optional[str] = None  # ISO string format
     statut: StatutAgent = StatutAgent.EN_ATTENTE
     createur: str
     derniere_modification_par: str
     membres: List[str]
-    date_creation: datetime
-    date_derniere_modification: datetime
+    date_creation: str  # ISO string format
+    date_derniere_modification: str  # ISO string format
 
     class Config:
         from_attributes = True
@@ -48,7 +48,7 @@ class AgentOperationnelResponse(AgentOperationnelBase):
 class ChatMessage(BaseModel):
     role: str  # "user" or "assistant"
     content: str
-    timestamp: datetime = None
+    timestamp: Optional[str] = None  # ISO string format
 
 
 class ChatRequest(BaseModel):

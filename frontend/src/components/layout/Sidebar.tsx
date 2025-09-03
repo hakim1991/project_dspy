@@ -82,8 +82,8 @@ export function Sidebar() {
   )
 
   return (
-    <div className="flex flex-col w-64 bg-gray-900 dark:bg-gray-950 text-white h-screen">
-      <div className="flex items-center h-16 px-6 bg-gray-800 dark:bg-gray-900">
+    <div className="flex flex-col w-64 bg-white dark:bg-gray-900 text-gray-900 dark:text-white border-r border-gray-200 dark:border-gray-700 h-screen">
+      <div className="flex items-center h-16 px-6 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
         <h1 className="text-xl font-bold">BigApps Agentic</h1>
       </div>
       
@@ -98,7 +98,7 @@ export function Sidebar() {
                 'flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors',
                 isActive
                   ? 'bg-blue-600 text-white'
-                  : 'text-gray-300 hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-white'
+                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white'
               )}
             >
               <item.icon className="w-5 h-5 mr-3" />
@@ -108,14 +108,14 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="border-t border-gray-700 dark:border-gray-600 p-4 space-y-2">
+      <div className="border-t border-gray-200 dark:border-gray-700 p-4 space-y-2">
         <Link
           href="/profils"
           className={cn(
             'flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors',
             pathname === '/profils'
               ? 'bg-blue-600 text-white'
-              : 'text-gray-300 hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-white'
+              : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 hover:text-gray-900 dark:hover:text-white'
           )}
         >
           <UserIcon className="w-5 h-5 mr-3" />
@@ -125,13 +125,13 @@ export function Sidebar() {
         <LanguageSelector />
         <ThemeSelector />
         
-        <div className="px-4 py-2 text-xs text-gray-400 dark:text-gray-500">
+        <div className="px-4 py-2 text-xs text-gray-500 dark:text-gray-400">
           Connecté en tant que: {user.email}
         </div>
         
         <button
           onClick={logout}
-          className="flex items-center w-full px-4 py-3 text-sm font-medium text-red-300 dark:text-red-400 rounded-lg transition-colors hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-red-200"
+          className="flex items-center w-full px-4 py-3 text-sm font-medium text-red-600 dark:text-red-400 rounded-lg transition-colors hover:bg-red-50 dark:hover:bg-gray-700 hover:text-red-700 dark:hover:text-red-300"
         >
           <ArrowLeftOnRectangleIcon className="w-5 h-5 mr-3" />
           {i18n.t('logout')}
