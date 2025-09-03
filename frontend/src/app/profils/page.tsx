@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { Layout } from '@/components/layout/Layout'
 import { useAuthStore } from '@/stores/auth'
 import { Button } from '@/components/ui/button'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 import { i18n } from '@/lib/i18n'
 import { User } from '@/types'
 import {
@@ -41,7 +41,7 @@ export default function ProfilsPage() {
     e.preventDefault()
     try {
       setIsLoading(true)
-      const response = await api.put('/api/profils/me', formData)
+      const response = await apiClient.auth.updateProfile(formData)
       setUser(response.data)
       setIsEditing(false)
     } catch (error) {
@@ -60,7 +60,7 @@ export default function ProfilsPage() {
     
     try {
       setIsLoading(true)
-      await api.put('/api/profils/password', {
+      await apiClient.auth.changePassword({
         current_password: passwordData.current_password,
         new_password: passwordData.new_password
       })

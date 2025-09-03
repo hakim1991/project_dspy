@@ -41,6 +41,17 @@ async def get_current_user_profile(current_user: dict = Depends(get_current_user
     return user
 
 
+@router.put("/me", response_model=UserResponse)
+async def update_current_user_profile(
+    user_data: UserUpdate,
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    user_service = UserService(db)
+    user = user_service.update_user(int(current_user["user_id"]), user_data)
+    return user
+
+
 @router.get("/", response_model=List[UserResponse])
 async def get_all_users(
     skip: int = 0,
@@ -93,11 +104,16 @@ async def request_password_reset(reset_data: PasswordReset):
     return {"message": "Email de réinitialisation envoyé"}
 
 
-@router.put("/change-password")
+@router.put("/password")
 async def change_password(
     password_data: PasswordChange,
     current_user: dict = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    # TODO: Implement password change logic
+    user_service = UserService(db)
+    user = user_service.change_password(
+        int(current_user["user_id"]),
+        password_data.current_password,
+        password_data.new_password
+    )
     return {"message": "Mot de passe modifié avec succès"}

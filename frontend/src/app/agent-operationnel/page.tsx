@@ -9,12 +9,13 @@ import { Button } from '@/components/ui/button'
 import { Modal } from '@/components/ui/modal'
 import { LoadingSpinner } from '@/components/ui/loading-spinner'
 import { AgentOperationnel } from '@/types'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
+import { AgentOperationnelResponse } from '@/types/api'
 import { cn } from '@/lib/utils'
 
 export default function AgentOperationnelListPage() {
   const router = useRouter()
-  const [agents, setAgents] = React.useState<AgentOperationnel[]>([])
+  const [agents, setAgents] = React.useState<AgentOperationnelResponse[]>([])
   const [loading, setLoading] = React.useState(true)
   const [searchQuery, setSearchQuery] = React.useState('')
   const [showCreateModal, setShowCreateModal] = React.useState(false)
@@ -23,12 +24,14 @@ export default function AgentOperationnelListPage() {
 
   React.useEffect(() => {
     fetchAgents()
-  }, [])
+  }, [searchQuery])
 
   const fetchAgents = async () => {
     try {
       setLoading(true)
-      const response = await api.get('/api/agents-operationnels/')
+      const response = await apiClient.agentOperationnel.getAll({
+        search: searchQuery || undefined
+      })
       setAgents(response.data)
     } catch (error) {
       console.error('Erreur lors du chargement des agents:', error)
@@ -42,7 +45,7 @@ export default function AgentOperationnelListPage() {
 
     try {
       setIsCreating(true)
-      const response = await api.post('/api/agents-operationnels/', createData)
+      const response = await apiClient.agentOperationnel.create(createData)
       setAgents([...agents, response.data])
       setShowCreateModal(false)
       setCreateData({ nom: '', description: '' })
@@ -58,7 +61,7 @@ export default function AgentOperationnelListPage() {
     if (!confirm('Êtes-vous sûr de vouloir supprimer cet agent ?')) return
 
     try {
-      await api.delete(`/api/agents-operationnels/${id}`)
+      await apiClient.agentOperationnel.delete(id)
       setAgents(agents.filter(agent => agent.id !== id))
     } catch (error) {
       console.error('Erreur lors de la suppression:', error)
@@ -70,23 +73,23 @@ export default function AgentOperationnelListPage() {
     agent.description.toLowerCase().includes(searchQuery.toLowerCase())
   )
 
-  const getStatusColor = (statut: string) => {
-    switch (statut) {
+  const getStatusColor = (status: string) => {
+    switch (status) {
       case 'En attente':
-        return 'bg-yellow-100 text-yellow-800'
+        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300'
       case 'En cours':
-        return 'bg-blue-100 text-blue-800'
+        return 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300'
       case 'Terminé':
-        return 'bg-green-100 text-green-800'
+        return 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300'
       default:
-        return 'bg-gray-100 text-gray-800'
+        return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
     }
   }
 
   const getEtatColor = (etat: string) => {
     return etat === 'Publié' 
-      ? 'bg-green-100 text-green-800' 
-      : 'bg-gray-100 text-gray-800'
+      ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300' 
+      : 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300'
   }
 
   if (loading) {
@@ -195,17 +198,17 @@ export default function AgentOperationnelListPage() {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={cn(
                         'inline-flex px-2 py-1 text-xs font-semibold rounded-full',
-                        getStatusColor(agent.statut)
+                        getStatusColor(agent.status || 'En attente')
                       )}>
-                        {agent.statut}
+                        {agent.status || 'En attente'}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={cn(
                         'inline-flex px-2 py-1 text-xs font-semibold rounded-full',
-                        getEtatColor(agent.etat)
+                        getEtatColor(agent.etat || 'Non publié')
                       )}>
-                        {agent.etat}
+                        {agent.etat || 'Non publié'}
                       </span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">

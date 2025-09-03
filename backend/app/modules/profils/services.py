@@ -78,3 +78,16 @@ class UserService:
         self.db.delete(user)
         self.db.commit()
         return True
+
+    def change_password(self, user_id: int, current_password: str, new_password: str) -> User:
+        user = self.get_user_by_id(user_id)
+        
+        # Verify current password
+        if not verify_password(current_password, user.hashed_password):
+            raise ValidationError("Mot de passe actuel incorrect")
+        
+        # Update password
+        user.hashed_password = get_password_hash(new_password)
+        self.db.commit()
+        self.db.refresh(user)
+        return user

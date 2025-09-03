@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { api } from '@/lib/api'
+import { apiClient } from '@/lib/api'
 import { User } from '@/types'
 
 interface AuthState {
@@ -26,7 +26,7 @@ export const useAuthStore = create<AuthState>()(
       login: async (email: string, password: string) => {
         try {
           set({ isLoading: true })
-          const response = await api.post('/api/profils/login', { email, password })
+          const response = await apiClient.auth.login({ email, password })
           const { access_token } = response.data
           
           localStorage.setItem('auth_token', access_token)
@@ -43,7 +43,7 @@ export const useAuthStore = create<AuthState>()(
       register: async (email: string, password: string, confirmPassword: string, nomComplet?: string) => {
         try {
           set({ isLoading: true })
-          await api.post('/api/profils/register', {
+          await apiClient.auth.register({
             email,
             password,
             confirm_password: confirmPassword,
@@ -75,7 +75,7 @@ export const useAuthStore = create<AuthState>()(
             return
           }
 
-          const response = await api.get('/api/profils/me')
+          const response = await apiClient.auth.me()
           set({ 
             user: response.data, 
             token, 
