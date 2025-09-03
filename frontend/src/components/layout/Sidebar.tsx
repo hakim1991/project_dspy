@@ -4,6 +4,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useAuthStore } from '@/stores/auth'
 import { cn } from '@/lib/utils'
+import { i18n } from '@/lib/i18n'
+import { LanguageSelector } from '@/components/ui/language-selector'
+import { ThemeSelector } from '@/components/ui/theme-selector'
 import {
   UserIcon,
   CogIcon,
@@ -19,49 +22,49 @@ import {
 
 const menuItems = [
   {
-    name: 'Agent opérationnel',
+    nameKey: 'operational-agent',
     href: '/agent-operationnel',
     icon: PlayIcon,
     roles: ['administrateur', 'utilisateur']
   },
   {
-    name: 'Agent Conversationnel',
+    nameKey: 'conversational-agent',
     href: '/agent-conversationnel',
     icon: ChatBubbleLeftRightIcon,
     roles: ['administrateur', 'utilisateur']
   },
   {
-    name: 'Connaissance',
+    nameKey: 'knowledge',
     href: '/connaissance',
     icon: BookOpenIcon,
     roles: ['administrateur', 'utilisateur']
   },
   {
-    name: 'Point de terminaison',
+    nameKey: 'endpoint',
     href: '/point-terminaison',
     icon: GlobeAltIcon,
     roles: ['administrateur', 'utilisateur']
   },
   {
-    name: 'Espace de travail',
+    nameKey: 'workspace',
     href: '/espace-travail',
     icon: BriefcaseIcon,
     roles: ['administrateur', 'utilisateur']
   },
   {
-    name: 'Flux de travail',
+    nameKey: 'workflow',
     href: '/flux-travail',
     icon: RectangleStackIcon,
     roles: ['administrateur', 'utilisateur']
   },
   {
-    name: 'Planification',
+    nameKey: 'planning',
     href: '/planification',
     icon: CalendarIcon,
     roles: ['administrateur', 'utilisateur']
   },
   {
-    name: 'Configuration',
+    nameKey: 'configuration',
     href: '/configuration',
     icon: CogIcon,
     roles: ['administrateur']
@@ -79,8 +82,8 @@ export function Sidebar() {
   )
 
   return (
-    <div className="flex flex-col w-64 bg-gray-900 text-white h-screen">
-      <div className="flex items-center h-16 px-6 bg-gray-800">
+    <div className="flex flex-col w-64 bg-gray-900 dark:bg-gray-950 text-white h-screen">
+      <div className="flex items-center h-16 px-6 bg-gray-800 dark:bg-gray-900">
         <h1 className="text-xl font-bold">BigApps Agentic</h1>
       </div>
       
@@ -89,46 +92,49 @@ export function Sidebar() {
           const isActive = pathname === item.href
           return (
             <Link
-              key={item.name}
+              key={item.nameKey}
               href={item.href}
               className={cn(
                 'flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors',
                 isActive
                   ? 'bg-blue-600 text-white'
-                  : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                  : 'text-gray-300 hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-white'
               )}
             >
               <item.icon className="w-5 h-5 mr-3" />
-              {item.name}
+              {i18n.t(item.nameKey as any)}
             </Link>
           )
         })}
       </nav>
 
-      <div className="border-t border-gray-700 p-4 space-y-2">
+      <div className="border-t border-gray-700 dark:border-gray-600 p-4 space-y-2">
         <Link
           href="/profils"
           className={cn(
             'flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors',
             pathname === '/profils'
               ? 'bg-blue-600 text-white'
-              : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+              : 'text-gray-300 hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-white'
           )}
         >
           <UserIcon className="w-5 h-5 mr-3" />
-          Profils
+          {i18n.t('profile')}
         </Link>
         
-        <div className="px-4 py-2 text-xs text-gray-400">
+        <LanguageSelector />
+        <ThemeSelector />
+        
+        <div className="px-4 py-2 text-xs text-gray-400 dark:text-gray-500">
           Connecté en tant que: {user.email}
         </div>
         
         <button
           onClick={logout}
-          className="flex items-center w-full px-4 py-3 text-sm font-medium text-red-300 rounded-lg transition-colors hover:bg-gray-800 hover:text-red-200"
+          className="flex items-center w-full px-4 py-3 text-sm font-medium text-red-300 dark:text-red-400 rounded-lg transition-colors hover:bg-gray-800 dark:hover:bg-gray-700 hover:text-red-200"
         >
           <ArrowLeftOnRectangleIcon className="w-5 h-5 mr-3" />
-          Déconnexion
+          {i18n.t('logout')}
         </button>
       </div>
     </div>

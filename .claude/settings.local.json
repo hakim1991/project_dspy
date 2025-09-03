@@ -7,7 +7,9 @@
       "Bash(dir)",
       "Bash(powershell:*)",
       "Bash(chmod:*)",
-      "Read(C:\\c\\Users\\Maste\\ledroide\\project_dspy_v2/**)"
+      "Read(C:\\c\\Users\\Maste\\ledroide\\project_dspy_v2/**)",
+      "Bash(dir \"C:\\Users\\Maste\\ledroide\\project_dspy_v2\\frontend\")",
+      "Bash(dir:*)"
     ],
     "deny": [],
     "ask": []

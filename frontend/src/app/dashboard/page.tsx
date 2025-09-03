@@ -2,6 +2,7 @@
 
 import { Layout } from '@/components/layout/Layout'
 import { useAuthStore } from '@/stores/auth'
+import { i18n } from '@/lib/i18n'
 
 export default function DashboardPage() {
   const { user } = useAuthStore()
@@ -10,16 +11,16 @@ export default function DashboardPage() {
     <Layout>
       <div className="p-6">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">
-            Tableau de bord
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+            {i18n.t('dashboard')}
           </h1>
-          <p className="text-gray-600">
-            Bienvenue, {user?.nom_complet || user?.email}
+          <p className="text-gray-600 dark:text-gray-400">
+            {i18n.t('welcome-message')}, {user?.nom_complet || user?.email}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-2 bg-blue-500 rounded-lg">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -27,13 +28,13 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Agents Opérationnels</p>
-                <p className="text-2xl font-bold text-gray-900">0</p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{i18n.t('operational-agents')}</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">0</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-2 bg-green-500 rounded-lg">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -41,13 +42,13 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Agents Conversationnels</p>
-                <p className="text-2xl font-bold text-gray-900">0</p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{i18n.t('conversational-agents')}</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">0</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
             <div className="flex items-center">
               <div className="p-2 bg-purple-500 rounded-lg">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -55,7 +56,7 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Connaissances</p>
+                <p className="text-sm font-medium text-gray-600">{i18n.t('knowledge_plural')}</p>
                 <p className="text-2xl font-bold text-gray-900">0</p>
               </div>
             </div>
@@ -69,7 +70,7 @@ export default function DashboardPage() {
                 </svg>
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-600">Planifications</p>
+                <p className="text-sm font-medium text-gray-600">{i18n.t('plannings')}</p>
                 <p className="text-2xl font-bold text-gray-900">0</p>
               </div>
             </div>
@@ -79,11 +80,11 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-white rounded-lg shadow">
             <div className="p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Activité Récente</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-4">{i18n.t('recent-activity')}</h3>
               <div className="space-y-3">
                 <div className="flex items-center text-sm">
                   <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                  <span className="text-gray-600">Aucune activité récente</span>
+                  <span className="text-gray-600">{i18n.t('no-recent-activity')}</span>
                 </div>
               </div>
             </div>
@@ -91,15 +92,15 @@ export default function DashboardPage() {
 
           <div className="bg-white rounded-lg shadow">
             <div className="p-6">
-              <h3 className="text-lg font-medium text-gray-900 mb-4">Démarrage Rapide</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-4">{i18n.t('quick-start')}</h3>
               <div className="space-y-3">
                 <a href="/agent-operationnel" className="block p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="font-medium text-gray-900">Créer un Agent Opérationnel</div>
-                  <div className="text-sm text-gray-600">Automatisez vos tâches avec l'IA</div>
+                  <div className="font-medium text-gray-900">{i18n.t('create-operational-agent')}</div>
+                  <div className="text-sm text-gray-600">{i18n.t('automate-tasks')}</div>
                 </a>
                 <a href="/connaissance" className="block p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
-                  <div className="font-medium text-gray-900">Ajouter des Connaissances</div>
-                  <div className="text-sm text-gray-600">Enrichissez la base de données</div>
+                  <div className="font-medium text-gray-900">{i18n.t('add-knowledge')}</div>
+                  <div className="text-sm text-gray-600">{i18n.t('enrich-database')}</div>
                 </a>
               </div>
             </div>
